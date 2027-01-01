@@ -6,7 +6,6 @@
 
 [![下载 Windows x64 便携版](assets/download.svg)](https://github.com/yttt50/Token-usage_codex/releases/latest)　[![打开互动演示](assets/demo.svg)](https://yttt50.github.io/Token-usage_codex/#zh)
 
-[在线体验](https://yttt50.github.io/Token-usage_codex/#zh)和下图都使用模拟数据。要查看自己的用量，请下载便携版或从源码运行。
 
 [![Token usage_codex 中文面板，显示虚构项目、每日趋势和缓存占比](assets/preview-zh.png)](https://yttt50.github.io/Token-usage_codex/#zh)
 
