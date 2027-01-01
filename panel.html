@@ -430,6 +430,541 @@
         gap: 7px;
       }
     }
+    body {
+      --panel: #fff;
+      --soft: #eef3f2;
+      --tint: #edf7f3;
+      --ink: #143a37;
+      --bar: #088970;
+      --chart: #2eac90;
+      --quiet: #9c5d0a;
+      --heat: #e5ecea;
+    }
+    :focus-visible {
+      outline: 3px solid #34b5a4;
+      outline-offset: 2px;
+    }
+    header,
+    .card,
+    section,
+    button,
+    select,
+    input,
+    dialog,
+    .tabs button.on {
+      background-color: var(--panel);
+    }
+    header > div {
+      padding: 13px 0;
+    }
+    main {
+      padding-top: 20px;
+    }
+    .logo {
+      border-radius: 11px;
+    }
+    .version {
+      color: var(--muted);
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid var(--edge);
+      border-radius: 6px;
+    }
+    #theme {
+      font-size: 20px;
+      line-height: 21px;
+      padding-inline: 10px;
+    }
+    .tabs {
+      background: var(--soft);
+    }
+    .tabs button.on,
+    td b,
+    .cost b,
+    a {
+      color: var(--green);
+    }
+    .cards {
+      gap: 14px;
+      margin: 15px 0;
+    }
+    .card {
+      padding: 16px 19px 15px;
+    }
+    .card.active {
+      background: linear-gradient(117deg, #123f3d, #115049);
+      color: white;
+      border-color: #144943;
+    }
+    .card:not(.active):hover,
+    .tabs button:hover:not(.on),
+    button:hover,
+    tbody tr:hover,
+    select:hover {
+      background-color: var(--tint);
+    }
+    .card b {
+      margin: 5px 0 0;
+      font-size: clamp(21px, 2vw, 28px);
+    }
+    .card.active b {
+      color: white;
+    }
+    .card small {
+      display: block;
+    }
+    .spark {
+      height: 22px;
+      width: 29%;
+    }
+    .grid {
+      gap: 14px;
+      margin: 13px 0;
+    }
+    .sectiontools {
+      gap: 8px;
+    }
+    .sectiontools button,
+    .sectiontools input,
+    #year {
+      font-size: 13px;
+      padding: 5px 10px;
+    }
+    #dates {
+      gap: 6px;
+    }
+    #dates input {
+      width: 137px;
+    }
+    #dates button,
+    #dates input {
+      height: 34px;
+    }
+    #dates #back,
+    #dates #forward {
+      font-size: 22px;
+      padding: 0 11px;
+    }
+    #scope {
+      font-size: 13px;
+    }
+    #filters {
+      gap: 7px;
+    }
+    #filters select {
+      max-width: 180px;
+    }
+    .badge {
+      font-size: 12px;
+      border-radius: 16px;
+      border: 1px solid #baeadb;
+      color: var(--green);
+      background: var(--tint);
+      padding: 4px 10px;
+    }
+    .badge.attn,
+    #warn {
+      color: var(--quiet);
+    }
+    .attn {
+      border-color: #cca578;
+    }
+    #load b {
+      font-size: 18px;
+    }
+    #load p {
+      color: var(--muted);
+      margin: 8px;
+    }
+    #load.error:before {
+      display: none;
+    }
+    th {
+      background-color: var(--soft);
+    }
+    td,
+    th {
+      border-color: var(--edge);
+      padding: 10px 11px;
+    }
+    #body td:first-child {
+      width: 24%;
+      max-width: 275px;
+    }
+    #body td small,
+    .link {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .link {
+      background: none;
+      padding: 0;
+      border: none;
+      color: var(--ink);
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .link:hover {
+      text-decoration: underline;
+      color: var(--green);
+      background: none;
+    }
+    #focusline {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--tint);
+      border-radius: 9px;
+    }
+    #focused {
+      word-break: break-word;
+      flex: 1;
+      font-size: 13px;
+    }
+    #clearfocus {
+      font-size: 12px;
+    }
+    .cost {
+      background: var(--tint);
+    }
+    .cost b {
+      font-size: 20px;
+    }
+    .part {
+      padding: 4.5px 0;
+    }
+    #plot {
+      height: 215px;
+    }
+    .bar i {
+      background: linear-gradient(var(--chart), var(--bar));
+    }
+    .bar[data-zoom] {
+      cursor: pointer;
+    }
+    .bar:hover i {
+      background: var(--ink);
+    }
+    .bar:focus-visible {
+      z-index: 1;
+    }
+    #heat {
+      margin-top: 14px;
+      padding: 15px 20px;
+    }
+    #heat-scroll {
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    #matrix {
+      display: grid;
+      gap: 4px;
+      min-width: 855px;
+      grid-template-rows: 18px repeat(7, 16px);
+      align-items: stretch;
+    }
+    #matrix small {
+      font-size: 11px;
+      white-space: nowrap;
+      align-self: center;
+    }
+    #matrix button,
+    #legend i {
+      height: 16px;
+      background: var(--heat);
+      border: 0;
+      padding: 0;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    #matrix button:hover,
+    #matrix .chosen {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+    #legend {
+      display: flex;
+      gap: 4px;
+    }
+    #legend i {
+      width: 13px;
+      height: 13px;
+    }
+    #matrix button[data-l="1"],
+    #legend i[data-l="1"] {
+      background: #b7e4d4;
+    }
+    #matrix button[data-l="2"],
+    #legend i[data-l="2"] {
+      background: #6bcbb0;
+    }
+    #matrix button[data-l="3"],
+    #legend i[data-l="3"] {
+      background: #1eac8b;
+    }
+    #matrix button[data-l="4"],
+    #legend i[data-l="4"] {
+      background: #0a8268;
+    }
+    #matrix button[data-l="5"],
+    #legend i[data-l="5"] {
+      background: #075846;
+    }
+    dialog {
+      max-height: 84vh;
+    }
+    #review {
+      width: min(690px, 95%);
+    }
+    dialog h3 {
+      font-size: 15px;
+      margin: 18px 0 6px;
+    }
+    dialog small {
+      display: block;
+      line-height: 1.65;
+    }
+    dialog p {
+      line-height: 1.65;
+    }
+    .checkrow {
+      padding: 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--edge);
+    }
+    .checkrow b {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .sumrow {
+      background: var(--tint);
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin: 10px 0;
+    }
+    .notes {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    details {
+      margin-top: 15px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--green);
+    }
+    .issue {
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      border-bottom: 1px solid var(--edge);
+      padding: 8px 0;
+    }
+    .issue small {
+      color: var(--quiet);
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    html.dark body {
+      background: #111b1e;
+      color: #e4eeec;
+      --panel: #19262a;
+      --muted: #a1b9b8;
+      --edge: #314347;
+      --ink: #dbf6ee;
+      --green: #77d9bd;
+      --tint: #203935;
+      --soft: #223034;
+      --bar: #158d75;
+      --chart: #5cc8ad;
+      --quiet: #ecc288;
+      --heat: #2b3a40;
+    }
+    .dark .card.active {
+      border-color: #51bf9e;
+    }
+    .dark #tip {
+      background: #2b4946;
+    }
+    .dark .badge {
+      border-color: #456c64;
+    }
+    @media (max-width: 1000px) {
+      #scope {
+        display: none;
+      }
+      #plot {
+        height: 199px;
+      }
+      .sectiontools {
+        justify-content: flex-start;
+      }
+      #filters select {
+        max-width: 160px;
+      }
+    }
+    @media (max-width: 620px) {
+      main {
+        padding-top: 12px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .card b {
+        font-size: clamp(14px, 4.4vw, 21px);
+      }
+      .cards {
+        gap: 8px;
+      }
+      .spark {
+        top: 10px;
+        right: 8px;
+        height: 20px;
+      }
+      .sectiontools {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        width: 100%;
+      }
+      #filters select {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        padding: 6px;
+      }
+      #filters #reset {
+        grid-column: 3;
+        grid-row: 1/3;
+        height: 100%;
+      }
+      #dates {
+        display: grid;
+        grid-template-columns: auto 1fr auto 1fr auto;
+        width: 100%;
+        gap: 4px;
+      }
+      #dates input {
+        width: 100%;
+        min-width: 0;
+        padding: 2px;
+        font-size: 12px;
+      }
+      #dates #back,
+      #dates #forward {
+        padding: 0 8px;
+      }
+      #week {
+        grid-column: 1/3;
+      }
+      #month {
+        grid-column: 3/5;
+      }
+      #lastmonth {
+        padding: 0 5px !important;
+        white-space: nowrap;
+      }
+      #calendar {
+        width: 100%;
+      }
+      #heat {
+        padding: 12px;
+      }
+      #plot {
+        height: 182px;
+      }
+      #view {
+        flex-wrap: wrap;
+      }
+      header .flex {
+        gap: 7px;
+      }
+      #stamp {
+        font-size: 11px;
+      }
+      #body td:first-child {
+        max-width: 180px;
+      }
+      .grid section {
+        min-width: 0;
+      }
+      dialog {
+        padding: 16px;
+      }
+      #review {
+        font-size: 13px;
+      }
+      #review .checkrow {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #review h3 {
+        font-size: 14px;
+      }
+      #query {
+        flex: 1;
+        min-width: 140px;
+      }
+    }
+
+    #focusline {
+      margin-top: 10px;
+    }
+    #body td:first-child small {
+      margin-top: 2px;
+    }
+    .dark #matrix button[data-l="1"],
+    .dark #legend i[data-l="1"] {
+      background: #235749;
+    }
+    .dark #matrix button[data-l="2"],
+    .dark #legend i[data-l="2"] {
+      background: #177b63;
+    }
+    .dark #matrix button[data-l="3"],
+    .dark #legend i[data-l="3"] {
+      background: #1ea784;
+    }
+    .dark #matrix button[data-l="4"],
+    .dark #legend i[data-l="4"] {
+      background: #5bd5ad;
+    }
+    .dark #matrix button[data-l="5"],
+    .dark #legend i[data-l="5"] {
+      background: #9bf7d1;
+    }
+    @media (max-width: 480px) {
+      #review {
+        padding: 14px;
+      }
+      #review .checkrow {
+        font-size: 12px;
+      }
+      #stamp {
+        width: 100%;
+      }
+      header > div > .flex:last-child {
+        width: 100%;
+      }
+      #dates input::-webkit-calendar-picker-indicator {
+        margin: 0;
+        padding: 0;
+        width: 13px;
+      }
+      #dates input {
+        font-size: 11px;
+      }
+    }
   </style>
   <header>
     <div>
@@ -444,29 +979,87 @@
           stroke-width="3.8"
           stroke-linecap="round"
         >
-          <path d="M5 19v-5m7 5V5m7 14V9" /></svg
-        ><strong>Token usage_codex</strong><span class="muted"> /　用量统计</span>
+          <path d="M5 19v-5m7 5V5m7 14V9" />
+        </svg>
+        <strong>Token usage_codex</strong><span class="version">1.1.0</span>
       </div>
       <div class="flex">
-        <small id="stamp"></small><button id="info">统计说明</button
-        ><button id="refresh">↻　刷新</button>
+        <small id="stamp" aria-live="polite"></small>
+        <button id="info">统计说明</button
+        ><button id="theme" aria-label="切换深色与浅色外观" title="切换外观">
+          ◐
+        </button>
+        <button id="refresh">↻　刷新</button>
       </div>
     </div>
   </header>
   <main>
-    <div id="load">正在读取本机 Codex 日志…</div>
+    <div id="load">
+      <b>正在核对本机日志</b>
+      <p>首次打开需要读取历史记录与压缩归档，请稍候…</p>
+    </div>
     <div id="app" hidden>
       <div class="row">
-        <h1>Token 用量</h1>
+        <div class="flex">
+          <h1>Token 用量</h1>
+          <button id="audit" class="badge"></button>
+        </div>
         <div class="flex" id="filters">
           <select id="project" aria-label="项目"></select
           ><select id="model" aria-label="模型"></select
-          ><select id="role" aria-label="来源"></select
-          ><button id="reset">重置</button>
+          ><select id="role" aria-label="来源"></select>
+          <select id="method" aria-label="统计依据">
+            <option value="">全部记录</option>
+            <option value="direct">仅逐响应记录</option>
+            <option value="record">普通响应</option>
+            <option value="compact">压缩响应</option>
+            <option value="counter">旧版计数</option>
+            <option value="gap">累计补差</option>
+          </select>
+          <button id="reset">重置</button>
         </div>
       </div>
-      <div id="warn"></div>
+      <div id="focusline" class="row" hidden>
+        <span id="focused"></span
+        ><button id="clearfocus">返回会话列表 ×</button>
+      </div>
+      <div id="warn" role="status" hidden></div>
       <div class="cards" id="cards"></div>
+      <div class="row sectiontools">
+        <div class="flex" id="dates">
+          <button id="back" aria-label="上一时段">‹</button>
+          <input
+            type="date"
+            id="start"
+            min="1970-01-01"
+            aria-label="开始日期"
+          /><span class="muted">至</span>
+          <input type="date" id="end" min="1970-01-01" aria-label="结束日期" />
+          <button id="forward" aria-label="下一时段">›</button>
+          <button id="week">近 7 天</button><button id="month">近 30 天</button
+          ><button id="lastmonth">上月</button>
+        </div>
+        <div class="flex">
+          <small id="scope"></small
+          ><button id="calendar" aria-expanded="false">活动热力图 ⌄</button>
+        </div>
+      </div>
+      <section id="heat" hidden>
+        <div class="row">
+          <h2>每日活动</h2>
+          <div class="flex">
+            <small>点选日期查看小时分布</small
+            ><select id="year" aria-label="热力图年份"></select>
+          </div>
+        </div>
+        <div id="heat-scroll"><div id="matrix"></div></div>
+        <div class="row">
+          <small id="heatstats"></small>
+          <div class="flex">
+            <small>少</small><span id="legend"></span><small>多</small>
+          </div>
+        </div>
+      </section>
       <div class="grid">
         <section>
           <div class="row">
@@ -526,6 +1119,14 @@
     </div>
     <div id="notes"></div>
   </dialog>
+  <dialog id="review">
+    <div class="row">
+      <h2>用量核对</h2>
+      <button onclick="this.closest('dialog').close()">关闭</button>
+    </div>
+    <div id="reviewbody"></div>
+  </dialog>
+
   <script>
     let D = __DATA__;
     const $ = (id) => document.getElementById(id),
@@ -541,8 +1142,8 @@
     const pad = (n) => String(n).padStart(2, "0"),
       date = (t) => new Date(t).toISOString().slice(0, 10),
       day = 86400000,
-      periods = ["今日", "本周", "本月", "全部历史"],
-      views = ["项目", "会话", "模型", "每日"],
+      periods = ["今日", "本周", "本月", "全部历史", "自定义"],
+      views = ["项目", "会话", "模型", "每日", "轮次"],
       metrics = ["总量", "未缓存输入", "输出", "费用"];
     let period = 2,
       metric = 0,
@@ -584,23 +1185,66 @@
       el.value = old;
       if (el.selectedIndex < 0) el.selectedIndex = 0;
       el.onchange = () => {
+        if (id === "project" || id === "role") {
+          selected = "";
+        }
+        $("query").value = "";
         pg = 0;
         render();
       };
     }
+    const methods = {
+      record: "普通响应",
+      compact: "上下文压缩响应",
+      counter: "旧版计数",
+      gap: "累计补差",
+    };
+    let custom = null,
+      selected = "",
+      base = [],
+      hourly = false,
+      monthly = false,
+      current = [],
+      lastDay = "",
+      weak = 0;
+    const val = (id) => $(id).value;
+    const pick = (key, id) => !val(id) || key === val(id);
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      $("theme").textContent = dark ? "☀" : "◐";
+      $("theme").title = dark ? "切换浅色" : "切换深色";
+    }
+    try {
+      applyTheme(localStorage.getItem("usage-theme") === "dark");
+    } catch {}
+    $("theme").onclick = () => {
+      const dark = !document.documentElement.classList.contains("dark");
+      applyTheme(dark);
+      try {
+        localStorage.setItem("usage-theme", dark ? "dark" : "light");
+      } catch {}
+    };
     function init() {
       $("load").hidden = true;
       $("app").hidden = false;
       $("refresh").hidden = !live;
       $("stamp").innerHTML =
         '<i class="dot"></i>' + (live ? "本机更新 " : "离线快照 ") + D.now;
-      const t = D.threads,
-        s = D.stats,
+      const s = D.stats,
+        t = D.threads,
         ids = [...new Set(D.rows.map((r) => r[1]))];
+      const paths = [...new Map(ids.map((id) => [t[id][2], t[id][1]]))],
+        names = new Map();
+      for (let [_, n] of paths) names.set(n, (names.get(n) || 0) + 1);
       options(
         "project",
         "全部项目",
-        ids.map((i) => [t[i][2], t[i][1]]),
+        paths.map(([p, n]) => [
+          p,
+          names.get(n) > 1
+            ? n + " · " + p.split(/[\\/]/).slice(-3, -1).join("/")
+            : n,
+        ]),
       );
       for (let o of $("project").options) o.title = o.value;
       options(
@@ -615,34 +1259,64 @@
       );
       $("coverage").textContent =
         "已扫描 " +
-        (s.files || 0) +
+        fmt(s.files || 0) +
         " 个日志文件 · " +
         (s.sessions || 0) +
         " 个会话 · " +
         ids.length +
         " 个有独立用量";
-      $("warn").textContent = [
-        s.failed && s.failed + " 个文件读取失败",
-        s.errors && s.errors + " 条记录无法解析",
-        s.missing && s.missing + " 个索引会话缺少本地日志",
-        s.noindex && "未读取到会话索引，部分名称不可用",
+      lastDay = D.now.slice(0, 10);
+      $("start").max = $("end").max = lastDay;
+      let years = [
+        ...new Set([
+          lastDay.slice(0, 4),
+          ...D.rows.map((r) => r[0].slice(0, 4)),
+        ]),
       ]
-        .filter(Boolean)
-        .join(" · ");
+        .sort()
+        .reverse();
+      let saved = val("year");
+      $("year").replaceChildren(
+        new Option("过去 52 周", ""),
+        ...years.map((y) => new Option(y + " 年", y)),
+      );
+      if (years.includes(saved)) $("year").value = saved;
+      const issues = [
+        ["failed", " 个文件读取失败"],
+        ["errors", " 条无法解析"],
+        ["missing", " 个会话缺少日志"],
+        ["mismatch_turns", " 个轮次与末值不符"],
+        ["legacy_mismatch", " 个旧会话与索引不符"],
+        ["conflicts", " 条计数冲突"],
+        ["invalid_parts", " 条响应明细不完整"],
+        ["missing_parent", " 个分支缺少父会话"],
+        ["resets", " 次计数回退"],
+        ["last_only", " 条只有单次通知"],
+        ["no_id", " 条缺少响应标识"],
+        ["gap_dates", " 处补差跨日"],
+        ["partial", " 条仅有总量"],
+      ];
+      let msgs = issues.filter(([k]) => s[k]).map(([k, l]) => fmt(s[k]) + l);
+      weak = msgs.length;
+      if (s.noindex) msgs.push("未读取到会话索引，旧日志无法与索引核对");
+      if (s.seeds || s.unknown_base)
+        msgs.push((s.seeds || 0) + (s.unknown_base || 0) + " 个起始基数未计");
+      if (s.gaps) msgs.push(s.gaps + " 处累计补差");
+      $("audit").textContent = (weak ? "! 需复核" : "用量核对") + "  ›";
+      $("audit").classList.toggle("attn", !!weak);
+      $("warn").hidden = !msgs.length;
+      $("warn").textContent = msgs.length ? "全库 · " + msgs.join("　/　") : "";
       $("notes").innerHTML =
         "<p>" +
         (live
-          ? "页面可见时每分钟读取一次本地日志，也可手动刷新。关闭页面约 150 秒后本机服务退出，休眠断开后可重新运行程序。"
-          : "这是生成时的静态快照。双击 Token usage_codex.exe 可查看最新用量。") +
-        " 只读取本机 sessions、archived_sessions 和会话索引。页面包含会话名与目录，请谨慎分享。</p>" +
-        "<p>按北京时间归档，本周从周一开始。项目按工作目录分组。默认包括子代理与自动审核。总量包含输入和输出，缓存命中属于输入，推理属于输出。推理仅按日志披露值统计。未分类仅计总量。</p>" +
-        "<p>按累计计数差值统计，跨日志对比累计输入、缓存、输出、推理和总量，跳过 " +
-        fmt(s.duplicates || 0) +
-        " 条相同记录。计数跳变时优先采用单次值，忽略继承基数。" +
-        (s.partial || 0) +
-        " 条仅有总量。已删除的日志无法恢复，分支回放的归属可能有偏差。</p>" +
-        '<p>按 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API 标准价</a> 估算（2026-12-16，美元 / 百万 Token）。单次输入超过 272,000 时，除 5.4 mini 外，输入及缓存单价乘 2，输出乘 1.5。未计工具、缓存写入溢价、速度档位、折扣和税费。* 表示仅部分计价，— 表示无法估价。此处无法推算订阅剩余额度。</p>' +
-        "<table><tr><th>模型</th><th>普通输入</th><th>缓存</th><th>输出</th></tr>" +
+          ? "页面可见时每分钟刷新。关闭后约 150 秒无请求，服务自动退出。"
+          : "这是离线快照。双击 Token usage_codex.exe 可查看最新统计。") +
+        " 本机读取 sessions、archived_sessions 和只读索引。快照和导出文件可能包含会话名称和工作路径，请谨慎分享。</p>" +
+        "<p>时间按北京时间 UTC+8 归档，周一为每周起点。项目按工作目录分组。点击统计卡片切换范围，点击柱形图查看指定日期，点击明细名称进入下一级。搜索只影响明细和 CSV，导出包含所有匹配行。</p>" +
+        "<p>优先按响应 ID 统计，包含有独立用量记录的上下文压缩。旧版日志按会话计算增量，跳过重复通知和已识别的父会话前缀。仅凭上下文长度无法推断费用。缓存已含在输入中，推理已含在输出中；未分类只计总量。</p>" +
+        "<p>缺失、截断或迁移过的日志可能无法还原。累计补差放在下一次有记录的时段，不推断模型、轮次或价格。轮次取自日志的 turn_id，并非单次 API 调用。计数核对只能验证现有本地数据的一致性。</p>" +
+        '<p>费用参考 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API 标准价</a> 的内置快照（2026-12-16，美元 / 百万 Token）。单次输入超过 272,000 时，除 5.4 mini 外，输入及缓存单价乘 2，输出乘 1.5。未计工具、缓存写入溢价、速度档位、折扣和税费。* 表示仅部分计价，— 表示无法估价。这里无法推算订阅剩余额度。</p>' +
+        '<div style="overflow:auto"><table><tr><th>模型</th><th>普通输入</th><th>缓存</th><th>输出</th></tr>' +
         Object.entries(D.prices)
           .map(
             ([m, a]) =>
@@ -655,9 +1329,248 @@
               "</tr>",
           )
           .join("") +
-        "</table>";
+        "</table></div>";
       render();
     }
+    function audit() {
+      const s = D.stats,
+        k = (x) => fmt(s[x] || 0);
+      const line = (a, b) =>
+        '<div class="checkrow"><span>' + a + "</span><b>" + b + "</b></div>";
+      let total = sum(rows)[4],
+        all = sum(D.rows)[4],
+        amt = 0;
+      let report = "<h3>当前筛选 · " + current.join(" 至 ") + "</h3>";
+      for (const [m, n] of Object.entries(methods)) {
+        const v = sum(rows.filter((r) => r[11] === m))[4];
+        amt += v;
+        report += line(n, fmt(v));
+      }
+      report +=
+        '<div class="row sumrow"><b>合计 ' +
+        fmt(total) +
+        "</b><span>" +
+        (total === amt && s.total === all
+          ? "分项与总量一致"
+          : "分项与总量不符，请检查") +
+        "</span></div>";
+      report +=
+        "<small>缓存和推理均已包含在总量内。只想看带逐次用量的响应时，可在「全部记录」中选择「仅逐响应记录」。</small>";
+      report += "<h3>全库核对 · 不随筛选变化</h3>";
+      report += line(
+        "逐响应合计 / 轮次末值",
+        k("verified_turns") + " 轮一致 · " + k("mismatch_turns") + " 轮不符",
+      );
+      report += line(
+        "旧会话增量 / 索引扣除基数",
+        k("legacy_ok") + " 个一致 · " + k("legacy_mismatch") + " 个不符",
+      );
+      report += line(
+        "缺少轮末值或轮次标识",
+        k("unchecked_turns") + " 轮 · " + k("no_turn") + " 条无轮次",
+      );
+      report += line("旧日志缺少索引末值", k("legacy_unchecked") + " 个会话");
+      report += line(
+        "普通响应与压缩响应",
+        fmt((s.record_count || 0) + (s.compact_count || 0)) +
+          " 条 · " +
+          fmt((s.record_sum || 0) + (s.compact_sum || 0)) +
+          " Token",
+      );
+      report += line(
+        "旧版计数与累计补差",
+        fmt((s.counter_sum || 0) + (s.gap_sum || 0)) + " Token",
+      );
+      report += line("本地合计", fmt(all) + " Token");
+      report += "<h3>处理记录</h3>";
+      report += line(
+        "已读文件",
+        k("files") + " 个，含 " + k("compressed") + " 个压缩文件",
+      );
+      report += line("已配对的重复累计通知", k("mirrors") + " 条");
+      report += line(
+        "重复记录与分支回放",
+        k("duplicates") + " 条，含 " + k("replay") + " 条父会话记录",
+      );
+      report += line(
+        "累计补差（已计入）",
+        k("gaps") + " 处 · " + k("gap_sum") + " Token",
+      );
+      report += line(
+        "无法归属的起始基数（未计入）",
+        k("base_tokens") + " Token",
+      );
+      report += line("读取期间仍有写入", k("changing") + " 个文件");
+      report += line("按上下文或索引补充模型", k("fallback") + " 条");
+      report += line(
+        "无响应 ID / 仅有单次通知",
+        k("no_id") + " 条 / " + k("last_only") + " 条",
+      );
+      report += line(
+        "仅有累计值 / 缺失计数明细",
+        k("delta_only") + " 条 / " + k("partial") + " 条",
+      );
+
+      report +=
+        '<p class="notes">起始基数可能含继承的历史或上下文快照，不能直接加进总量。累计补差只取两个可比较的累计值之间尚未计入的部分，按后一条时间归档。缺失日志、跨日补差、旧版分支与生成中的会话可能造成偏差。核对结果不代表平台账单。</p>';
+      let entries = Object.entries(D.alerts || {});
+      const expanded = $("reviewbody").querySelector("details")?.open;
+      if (entries.length)
+        report +=
+          "<details><summary>查看 " +
+          entries.length +
+          " 个会话的核对说明</summary>" +
+          entries
+            .map(
+              ([sid, items]) =>
+                '<div class="issue">' +
+                esc(D.threads[sid][0]) +
+                " · " +
+                esc(sid.slice(0, 12)) +
+                "<small>" +
+                esc(items.join(" · ")) +
+                "</small></div>",
+            )
+            .join("") +
+          "</details>";
+      $("reviewbody").innerHTML = report;
+      if (expanded && entries.length)
+        $("reviewbody").querySelector("details").open = true;
+    }
+    $("audit").onclick = () => {
+      audit();
+      $("review").showModal();
+    };
+    const shiftDate = (s, d) => date(Date.parse(s) + d * day);
+    function setRange(start, end) {
+      if (
+        !start ||
+        !end ||
+        start > end ||
+        start < "1970-01-01" ||
+        start > lastDay
+      )
+        return;
+      custom = [start, end > lastDay ? lastDay : end];
+      period = 4;
+      pg = 0;
+      render();
+    }
+    function changeDate(e) {
+      let a = val("start"),
+        b = val("end");
+      if (!a || !b || !$("start").validity.valid || !$("end").validity.valid) {
+        render();
+        return;
+      }
+      if (a > b) {
+        if (e.target.id === "start") b = a;
+        else a = b;
+      }
+      setRange(a, b);
+    }
+    $("start").onchange = $("end").onchange = changeDate;
+    function pageDates(n) {
+      const [a, b] = current;
+      if (
+        a.endsWith("-01") &&
+        (shiftDate(b, 1).endsWith("-01") || b === lastDay) &&
+        a.slice(0, 7) === b.slice(0, 7) &&
+        (a !== b || period === 2)
+      ) {
+        const first = new Date(a);
+        first.setUTCMonth(first.getUTCMonth() + n);
+        const from = date(first);
+        first.setUTCMonth(first.getUTCMonth() + 1);
+        setRange(from, shiftDate(date(first), -1));
+        return;
+      }
+      if (period === 1 && n === -1) {
+        setRange(shiftDate(a, -7), shiftDate(a, -1));
+        return;
+      }
+      const size = (Date.parse(b) - Date.parse(a)) / day + 1;
+      setRange(shiftDate(a, n * size), shiftDate(b, n * size));
+    }
+    $("back").onclick = () => pageDates(-1);
+    $("forward").onclick = () => pageDates(1);
+    $("week").onclick = () => setRange(shiftDate(lastDay, -6), lastDay);
+    $("month").onclick = () => setRange(shiftDate(lastDay, -29), lastDay);
+    $("lastmonth").onclick = () => {
+      const end = shiftDate(lastDay.slice(0, 8) + "01", -1);
+      setRange(end.slice(0, 8) + "01", end);
+    };
+    function heatmap() {
+      if ($("heat").hidden) return;
+      const year = val("year"),
+        end = year && year < lastDay.slice(0, 4) ? year + "-12-31" : lastDay;
+      const weekday = (d) => (new Date(d).getUTCDay() + 6) % 7;
+      const start = year
+        ? year + "-01-01"
+        : shiftDate(end, -357 - weekday(end));
+      let pairs = buckets(base, start, end, false),
+        active = pairs.filter(([d, a]) => a[4]),
+        max = Math.max(...pairs.map((p) => p[1][4]), 1);
+      let columns = Math.ceil((weekday(start) + pairs.length) / 7);
+      let grid = $("matrix");
+      grid.style.gridTemplateColumns =
+        "23px repeat(" + Math.max(52, columns) + ",1fr)";
+      grid.innerHTML = ["一", "三", "五", "日"]
+        .map(
+          (n, i) =>
+            '<small style="grid-row:' +
+            (2 * i + 2) +
+            ';grid-column:1">' +
+            n +
+            "</small>",
+        )
+        .join("");
+      let lab = -5;
+      pairs.forEach(([d, a], j) => {
+        const c = 2 + Math.floor((weekday(start) + j) / 7),
+          r = weekday(d) + 2;
+        if ((d.endsWith("-01") || j === 0) && c - lab >= 3 && c <= 52) {
+          const m = document.createElement("small");
+          m.textContent = +d.slice(5, 7) + "月";
+          m.style.cssText = "grid-row:1;grid-column:" + c;
+          grid.append(m);
+          lab = c;
+        }
+        let el = document.createElement("button");
+        el.style.cssText = "grid-row:" + r + ";grid-column:" + c;
+        el.dataset.l = a[4]
+          ? Math.min(5, Math.max(1, 5 + Math.floor(Math.log10(a[4] / max))))
+          : 0;
+        if (current[0] === current[1] && d === current[0])
+          el.className = "chosen";
+        el.title = d + " · " + fmt(a[4]) + " Token";
+        el.setAttribute("aria-label", el.title);
+        el.onclick = () => setRange(d, d);
+        grid.append(el);
+      });
+      $("heatstats").textContent =
+        start +
+        " 至 " +
+        end +
+        " · 活跃 " +
+        active.length +
+        " 天 · " +
+        fmt(pairs.reduce((s, x) => s + x[1][4], 0)) +
+        " Token";
+      $("legend").innerHTML = [0, 1, 2, 3, 4, 5]
+        .map((n) => '<i data-l="' + n + '"></i>')
+        .join("");
+    }
+    $("year").onchange = heatmap;
+    $("calendar").onclick = () => {
+      let h = $("heat");
+      h.hidden = !h.hidden;
+      $("calendar").setAttribute("aria-expanded", !h.hidden);
+      $("calendar").textContent = "活动热力图 " + (h.hidden ? "⌄" : "⌃");
+      heatmap();
+      if (!h.hidden) $("heat-scroll").scrollLeft = $("heat-scroll").scrollWidth;
+    };
+
     function buckets(rs, start, end, hourly) {
       let b = new Map();
       if (hourly)
@@ -672,14 +1585,23 @@
       return [...b];
     }
     function render() {
-      const today = D.now.slice(0, 10),
-        t = Date.parse(today),
-        base = D.rows.filter(
-          ([h, i, m]) =>
-            (!$("project").value || D.threads[i][2] === $("project").value) &&
-            (!$("model").value || m === $("model").value) &&
-            (!$("role").value || D.threads[i][3] === $("role").value),
+      const today = lastDay,
+        t = Date.parse(today);
+      $("tip").hidden = true;
+      base = D.rows.filter((r) => {
+        const [h, i, m] = r,
+          method = val("method");
+        return (
+          h.slice(0, 10) <= today &&
+          pick(D.threads[i][2], "project") &&
+          pick(m, "model") &&
+          pick(D.threads[i][3], "role") &&
+          (!selected || i === selected) &&
+          (!method ||
+            r[11] === method ||
+            (method === "direct" && ["compact", "record"].includes(r[11])))
         );
+      });
       let starts = [
         today,
         date(t - ((new Date(t).getUTCDay() + 6) % 7) * day),
@@ -688,18 +1610,12 @@
       ];
       $("cards").replaceChildren();
       starts.forEach((start, i) => {
-        let rs = base.filter(
-            (r) => r[0] >= start && r[0].slice(0, 10) <= today,
-          ),
-          a = sum(rs),
-          b = buckets(rs, start, today, i === 0);
-        if (i === period) {
-          rows = rs;
-          plot(b, start, today);
-          parts(a);
-        }
+        let rs = base.filter((r) => r[0] >= start),
+          a = sum(rs);
+        let b = buckets(rs, start, today, start === today);
         let btn = document.createElement("button");
         btn.className = "card" + (i === period ? " active" : "");
+        btn.setAttribute("aria-pressed", i === period);
         let max = Math.max(1, ...b.map((x) => x[1][4])),
           pts = b
             .map(
@@ -711,7 +1627,7 @@
             .join(" ");
         btn.innerHTML =
           periods[i] +
-          '<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="' +
+          '<svg class="spark" aria-hidden="true" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="' +
           pts +
           '" fill="none" stroke="' +
           (i === period ? "#74e4ba" : "#37a58e") +
@@ -724,13 +1640,47 @@
           "</small>";
         btn.onclick = () => {
           period = i;
+          custom = null;
           pg = 0;
           render();
         };
         $("cards").append(btn);
       });
+      current = custom || [starts[period], today];
+      const [start, end] = current;
+      $("start").value = start;
+      $("end").value = end;
+      $("forward").disabled = end >= today;
+      $("back").disabled = period === 3;
+      rows = base.filter((r) => r[0] >= start && r[0].slice(0, 10) <= end);
+      hourly = start === end;
+      monthly = Date.parse(end) - Date.parse(start) > 90 * day;
+      let b = buckets(rows, start, end, hourly);
+      if (monthly) {
+        let grouped = new Map();
+        for (let [k, a] of b) {
+          let month = k.slice(0, 7),
+            prev = grouped.get(month) || empty();
+          grouped.set(
+            month,
+            prev.map((x, i) => x + a[i]),
+          );
+        }
+        b = [...grouped];
+      }
+      const a = sum(rows);
+      $("scope").textContent = "选中 " + fmt(a[4]) + " Token";
+      $("focusline").hidden = !selected;
+      $("focused").textContent = selected
+        ? "当前会话 · " + D.threads[selected][0]
+        : "";
+      plot(b, start, end);
+      parts(a);
+      heatmap();
       table();
+      if ($("review").open) audit();
     }
+
     function parts(a) {
       let [i, c, o, r, n, f, u] = a;
       $("hit").textContent = "缓存命中率 " + pct(c, i);
@@ -782,7 +1732,8 @@
     }
     function plot(b, start, end) {
       $("trend").textContent =
-        periods[period] + (period ? " · 每日趋势" : " · 每小时趋势");
+        periods[period] +
+        (hourly ? " · 每小时趋势" : monthly ? " · 每月趋势" : " · 每日趋势");
       tabs("metric", metrics, metric, (i) => {
         metric = i;
         render();
@@ -793,9 +1744,18 @@
         unit = metric === 3 ? "$" : "";
       let top = max ? Math.pow(10, Math.floor(Math.log10(max))) : 1;
       top = Math.ceil(max / top || 1) * top;
-      $("range").textContent = start + (start === end ? "" : " 至 " + end);
+      $("range").textContent =
+        start +
+        (start === end ? "" : " 至 " + end) +
+        "　·　" +
+        fmt(sum(rows)[4]) +
+        " Token";
       const label = (k) =>
-        period ? k.slice(5).replace("-", "/") : k.slice(11) + ":00";
+        hourly
+          ? k.slice(11) + ":00"
+          : monthly
+            ? k.slice(2).replace("-", "/")
+            : k.slice(5).replace("-", "/");
       $("peak").textContent = max
         ? "峰值 " +
           label(b[vals.indexOf(max)][0]) +
@@ -830,12 +1790,35 @@
           (vals[j] ? Math.max(0.85, (100 * vals[j]) / top) : 0) +
           '%"></i>' +
           (!(j % step) ? "<span>" + label(k) + "</span>" : "");
+        if (!hourly) {
+          bar.dataset.zoom = k;
+          bar.tabIndex = 0;
+          bar.setAttribute("role", "button");
+          bar.setAttribute("aria-label", k + " · " + fmt(a[4]) + " Token");
+          bar.onclick = () => {
+            if (!monthly) {
+              setRange(k, k);
+              return;
+            }
+            let m = new Date(k + "-01");
+            m.setUTCMonth(m.getUTCMonth() + 1);
+            const left = k + "-01",
+              right = shiftDate(date(m), -1);
+            setRange(left < start ? start : left, right > end ? end : right);
+          };
+          bar.onkeydown = (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              bar.click();
+            }
+          };
+        }
         bar.onpointermove = (e) => {
           let tip = $("tip");
           tip.hidden = false;
           tip.innerHTML =
             k.replace("T", " ") +
-            (period ? "" : ":00") +
+            (hourly ? ":00" : "") +
             "<br>总量　" +
             fmt(a[4]) +
             "<br>缓存输入　" +
@@ -872,16 +1855,42 @@
       for (let r of rows) {
         let [h, id, m] = r,
           [name, proj, path, role] = D.threads[id],
-          key = [path, id, m, h.slice(0, 10)][view],
-          title = [proj, name, m, key][view],
-          sub = [path, proj + " · " + role + " · " + id.slice(0, 8), "", ""][
-            view
-          ];
+          turn = r[12],
+          key = [path, id, m, h.slice(0, 10), JSON.stringify([id, turn])][view],
+          title = [
+            proj,
+            name,
+            m,
+            key,
+            turn
+              ? h.slice(0, 10) +
+                " " +
+                h.slice(11) +
+                ":00 · " +
+                turn.slice(0, 13)
+              : "无轮次标识",
+          ][view],
+          sub = [
+            path,
+            proj + " · " + role + " · " + id.slice(0, 12),
+            "",
+            "",
+            name,
+          ][view];
         if (!g.has(key))
-          g.set(key, { key, title, sub, a: empty(), ids: new Set() });
+          g.set(key, {
+            key,
+            title,
+            sub,
+            a: empty(),
+            ids: new Set(),
+            turn,
+            methods: new Set(),
+          });
         let obj = g.get(key);
         obj.a = add(obj.a, r);
         obj.ids.add(id);
+        obj.methods.add(methods[r[11]]);
       }
       labels = [
         views[view],
@@ -945,12 +1954,18 @@
         list
           .slice(pg * 10, pg * 10 + 10)
           .map(
-            (x) =>
+            (x, i) =>
               '<tr><td title="' +
               esc(x.title + " · " + x.key) +
               '">' +
-              esc(x.title) +
-              (x.sub ? "<br><small>" + esc(x.sub) + "</small>" : "") +
+              (view === 4
+                ? esc(x.title)
+                : '<button class="link" data-row="' +
+                  i +
+                  '">' +
+                  esc(x.title) +
+                  "　›</button>") +
+              (x.sub ? "<small>" + esc(x.sub) + "</small>" : "") +
               "</td><td><b>" +
               fmt(x.a[4]) +
               "</b></td>" +
@@ -966,7 +1981,38 @@
           )
           .join("") ||
         '<tr><td colspan="9" style="text-align:center;padding:28px">没有符合条件的记录</td></tr>';
-      $("count").textContent = "共 " + list.length + " 项 · 点击表头排序";
+      $("body")
+        .querySelectorAll("button[data-row]")
+        .forEach(
+          (el) =>
+            (el.onclick = () => {
+              const x = list[pg * 10 + Number(el.dataset.row)];
+              $("query").value = "";
+              pg = 0;
+              if (view === 0) $("project").value = x.key;
+              if (view === 1) selected = x.key;
+              if (view === 2) $("model").value = x.key;
+              if (view === 3) {
+                custom = [x.key, x.key];
+                period = 4;
+              }
+              view = view === 1 ? 4 : 1;
+              sort = 1;
+              dir = -1;
+              render();
+            }),
+        );
+      $("count").textContent =
+        "共 " +
+        list.length +
+        " 项 · " +
+        fmt(list.reduce((a, x) => a + x.a[4], 0)) +
+        " Token" +
+        (q
+          ? "（搜索结果）"
+          : view === 4
+            ? " · 时间为范围内首次记录所在小时"
+            : " · 点名称展开");
       $("num").textContent = pg + 1 + " / " + pages;
       $("prev").disabled = !pg;
       $("next").disabled = pg + 1 >= pages;
@@ -986,14 +2032,24 @@
     };
     $("csv").onclick = () => {
       let data = [
-        [...labels, "未计价 Token", "标识", "备注"],
+        [
+          ...labels,
+          "未计价 Token",
+          "标识",
+          "备注",
+          "统计依据",
+          "开始日期",
+          "结束日期",
+        ],
         ...list.map((x) => [
           ...x.v.slice(0, 7),
           pct(x.a[1], x.a[0]),
           x.v[8] < 0 ? "" : x.v[8].toFixed(6),
           x.a[6],
-          x.key,
+          view === 4 ? [...x.ids][0] + "/" + x.turn : x.key,
           x.sub,
+          [...x.methods].join(" / "),
+          ...current,
         ]),
       ];
       let csv = data
@@ -1016,7 +2072,7 @@
       );
       a.download =
         "Token-usage_codex-" +
-        periods[period] +
+        current.join("_") +
         "-" +
         views[view] +
         "-" +
@@ -1026,7 +2082,23 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     };
     $("info").onclick = () => $("help").showModal();
+    $("clearfocus").onclick = () => {
+      selected = "";
+      view = 1;
+      pg = 0;
+      $("query").value = "";
+      render();
+    };
+    $("method").onchange = () => {
+      $("query").value = "";
+      pg = 0;
+      render();
+    };
     $("reset").onclick = () => {
+      $("year").value = "";
+      custom = null;
+      selected = "";
+      $("method").value = "";
       for (const id of ["model", "project", "role", "query"]) $(id).value = "";
       pg = metric = view = 0;
       period = 2;
@@ -1043,10 +2115,13 @@
         let res = await fetch("data", { cache: "no-store" });
         if (!res.ok) throw Error();
         D = await res.json();
+        if (!D.threads[selected]) selected = "";
         init();
       } catch (e) {
+        $("load").classList.add("error");
         $("stamp").textContent = "未能更新，请重新运行 Token usage_codex.exe";
-        $("load").textContent = "本机服务未连接，请重新运行 Token usage_codex.exe";
+        $("load").textContent =
+          "本机服务未连接，请重新运行 Token usage_codex.exe";
         console.error(e);
       } finally {
         busy = false;
