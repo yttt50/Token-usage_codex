@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   />
-  <title>Codex · Token 用量</title>
+  <title>Token usage_codex · 用量统计</title>
   <style>
     * {
       box-sizing: border-box;
@@ -445,7 +445,7 @@
           stroke-linecap="round"
         >
           <path d="M5 19v-5m7 5V5m7 14V9" /></svg
-        ><strong>Codex</strong><span class="muted"> /　用量统计</span>
+        ><strong>Token usage_codex</strong><span class="muted"> /　用量统计</span>
       </div>
       <div class="flex">
         <small id="stamp"></small><button id="info">统计说明</button
@@ -633,7 +633,7 @@
         "<p>" +
         (live
           ? "页面可见时每分钟读取一次本地日志，也可手动刷新。关闭页面约 150 秒后本机服务退出，休眠断开后可重新运行程序。"
-          : "这是生成时的静态快照。双击 CodexTokens.exe 可查看最新用量。") +
+          : "这是生成时的静态快照。双击 Token usage_codex.exe 可查看最新用量。") +
         " 只读取本机 sessions、archived_sessions 和会话索引。页面包含会话名与目录，请谨慎分享。</p>" +
         "<p>按北京时间归档，本周从周一开始。项目按工作目录分组。默认包括子代理与自动审核。总量包含输入和输出，缓存命中属于输入，推理属于输出。推理仅按日志披露值统计。未分类仅计总量。</p>" +
         "<p>按累计计数差值统计，跨日志对比累计输入、缓存、输出、推理和总量，跳过 " +
@@ -1015,7 +1015,7 @@
         new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
       );
       a.download =
-        "Codex-" +
+        "Token-usage_codex-" +
         periods[period] +
         "-" +
         views[view] +
@@ -1045,8 +1045,8 @@
         D = await res.json();
         init();
       } catch (e) {
-        $("stamp").textContent = "未能更新，请重新运行 CodexTokens.exe";
-        $("load").textContent = "本机服务未连接，请重新运行 CodexTokens.exe";
+        $("stamp").textContent = "未能更新，请重新运行 Token usage_codex.exe";
+        $("load").textContent = "本机服务未连接，请重新运行 Token usage_codex.exe";
         console.error(e);
       } finally {
         busy = false;

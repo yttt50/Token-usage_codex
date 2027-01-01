@@ -1,10 +1,10 @@
-# CodexTokens
+# Token usage_codex
 
 用浏览器查看本机 Codex 用量。按工作目录、会话、模型或日期追踪 Token，区分缓存输入、未缓存输入、普通输出和推理输出。支持 Windows 单文件运行，无需 API Key。
 
 ## Windows 快速开始
 
-1. 从 [Releases](https://github.com/yttt50/CodexTokens/releases/latest) 下载 Windows x64 压缩包，解压后运行 CodexTokens.exe。
+1. 从 [Releases](https://github.com/yttt50/Token-usage_codex/releases/latest) 下载 Windows x64 压缩包，解压后运行 `Token usage_codex.exe`。
 2. 默认浏览器会打开本机面板。点击今日、本周、本月或全部历史切换范围。页面可见时每分钟刷新，也可手动刷新。
 3. 在来源菜单中选择对话、子代理或自动审核。点击明细表头排序，可搜索并导出当前筛选结果为 CSV。
 
@@ -34,7 +34,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python panel.py --snapshot TokenReport.html
 .\.venv\Scripts\python -m unittest -v
 .\.venv\Scripts\python -m pip install -r requirements-build.txt
-.\.venv\Scripts\python -m PyInstaller --clean --noconfirm CodexTokens.spec
+.\.venv\Scripts\python -m PyInstaller --clean --noconfirm Token-usage_codex.spec
 ~~~
 
 构建结果位于 dist 目录。发布包随附第三方许可声明。此项目为独立工具，与 OpenAI 无官方关联。

@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='CodexTokens',
+    name='Token usage_codex',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
