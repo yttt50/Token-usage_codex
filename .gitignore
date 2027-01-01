@@ -1,0 +1,22 @@
+# Local data and generated reports
+*.jsonl
+*.zst
+*.sqlite*
+*.db*
+*.csv
+*.log
+.env*
+*.html
+!panel.html
+*.png
+*.jpg
+*.exe
+*.zip
+.codex/
+__pycache__/
+*.py[cod]
+.venv/
+env/
+build/
+dist/
+.ruff_cache/

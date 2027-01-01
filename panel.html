@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Codex · Token 用量</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f6;
+      color: #162e31;
+      font:
+        14px/1.55 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      --muted: #617779;
+      --edge: #dfe7e6;
+      --green: #067c67;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+      background: white;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #77b8a7;
+      background: #f4fcf9;
+    }
+    input {
+      cursor: text;
+      min-width: 0;
+    }
+    a {
+      color: var(--green);
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--edge);
+    }
+    main,
+    header > div {
+      width: min(1310px, 94%);
+      margin: auto;
+    }
+    header > div,
+    .flex,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row,
+    header > div {
+      justify-content: space-between;
+    }
+    header > div {
+      padding: 15px 0;
+    }
+    strong {
+      font-size: 17px;
+      letter-spacing: 0.2px;
+    }
+    small,
+    .muted,
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+      letter-spacing: -0.7px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    .logo {
+      background: #113e3b;
+      border-radius: 10px;
+      padding: 7px;
+      height: 36px;
+    }
+    .dot {
+      display: inline-block;
+      background: #0da380;
+      border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+    }
+    main {
+      padding: 23px 0 40px;
+    }
+    .cards,
+    .grid {
+      display: grid;
+      gap: 15px;
+      margin: 17px 0;
+    }
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .card,
+    section {
+      background: white;
+      border: 1px solid var(--edge);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 2px 3px #153e3403;
+    }
+    .card {
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .card b {
+      display: block;
+      font-size: clamp(18px, 2vw, 29px);
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      margin: 6px 0 3px;
+    }
+    .card.active {
+      background: #123f3d;
+      color: white;
+      border-color: #123f3d;
+    }
+    .card.active small {
+      color: #b1dcd3;
+    }
+    .spark {
+      position: absolute;
+      right: 17px;
+      top: 17px;
+      width: 33%;
+      height: 26px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1.9fr) minmax(335px, 1fr);
+    }
+    .tabs {
+      background: #eef3f2;
+      padding: 3px;
+      border-radius: 9px;
+      display: inline-flex;
+      gap: 2px;
+    }
+    .tabs button {
+      padding: 5px 12px;
+      font-size: 13px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+    }
+    .tabs button.on {
+      background: white;
+      box-shadow: 0 1px 4px #13333017;
+      color: #076956;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+    #plot {
+      position: relative;
+      height: 238px;
+      margin: 22px 6px 26px 56px;
+    }
+    .line {
+      position: absolute;
+      border-top: 1px dashed var(--edge);
+      width: 100%;
+      pointer-events: none;
+    }
+    .line span {
+      position: absolute;
+      right: calc(100% + 9px);
+      top: -11px;
+    }
+    #plot span {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .bar {
+      position: absolute;
+      bottom: 0;
+      top: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: crosshair;
+    }
+    .bar:hover {
+      background: #0c996c12;
+    }
+    .bar i {
+      width: 78%;
+      max-width: 45px;
+      background: linear-gradient(#13a589, #087c6c);
+      border-radius: 4px 4px 0 0;
+    }
+    .bar:hover i {
+      background: #124946;
+    }
+    .bar span {
+      position: absolute;
+      top: calc(100% + 7px);
+    }
+    #tip {
+      position: fixed;
+      pointer-events: none;
+      background: #102f30;
+      color: white;
+      border-radius: 10px;
+      padding: 11px 15px;
+      z-index: 4;
+      font-size: 13px;
+      box-shadow: 0 4px 15px #17333122;
+    }
+    .track {
+      display: flex;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 15px 0 12px;
+    }
+    .part {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 0;
+      font-size: 13px;
+    }
+    .part i {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+    }
+    .part b {
+      margin-left: auto;
+    }
+    .part small {
+      min-width: 57px;
+      text-align: right;
+    }
+    .cost {
+      background: #eef7f4;
+      padding: 12px 15px;
+      border-radius: 11px;
+      margin-top: 13px;
+    }
+    .cost b {
+      font-size: 22px;
+      color: #09614e;
+    }
+    .table {
+      overflow: auto;
+      margin: 15px -20px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+      white-space: nowrap;
+      text-align: right;
+    }
+    td,
+    th {
+      padding: 11px 13px;
+      border-top: 1px solid #edf1f0;
+    }
+    th {
+      font-weight: 500;
+      color: var(--muted);
+      background: #f8faf9;
+      cursor: pointer;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      padding-left: 20px;
+      max-width: 300px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    td:last-child,
+    th:last-child {
+      padding-right: 20px;
+    }
+    tbody tr:hover {
+      background: #f4faf8;
+    }
+    td b {
+      color: #047664;
+    }
+    .pager {
+      border-top: 1px solid var(--edge);
+      padding-top: 12px;
+    }
+    .pager button {
+      padding: 4px 11px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    footer {
+      padding: 17px 0;
+    }
+    dialog {
+      color: inherit;
+      border: none;
+      border-radius: 16px;
+      padding: 25px;
+      width: min(630px, 94%);
+      line-height: 1.8;
+    }
+    dialog::backdrop {
+      background: #08262466;
+    }
+    dialog p {
+      margin: 12px 0;
+    }
+    #filters select {
+      max-width: 210px;
+    }
+    #warn {
+      color: #99520d;
+      margin-top: 8px;
+    }
+    #load {
+      text-align: center;
+      padding: 15vh 10px;
+    }
+    #load:before {
+      content: "";
+      display: block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid #c4dbd7;
+      border-top-color: #079579;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      animation: spin 1s infinite linear;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1000px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card b {
+        font-size: 24px;
+      }
+    }
+    @media (max-width: 620px) {
+      body {
+        font-size: 13px;
+      }
+      .card,
+      section {
+        padding: 13px;
+      }
+      .card b {
+        font-size: clamp(15px, 4.6vw, 22px);
+      }
+      .cards {
+        gap: 8px;
+      }
+      .card small {
+        font-size: 11px;
+      }
+      .spark {
+        right: 9px;
+        top: 12px;
+      }
+      .table {
+        margin: 12px -13px 0;
+      }
+      .tabs button {
+        padding: 5px 8px;
+      }
+      #filters select {
+        max-width: 45%;
+      }
+      #query {
+        width: 100%;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      #plot {
+        height: 190px;
+        margin-left: 46px;
+        margin-right: 12px;
+      }
+      header > div {
+        padding: 10px 0;
+      }
+      .grid {
+        gap: 12px;
+      }
+      .flex {
+        gap: 7px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div class="flex">
+        <svg
+          class="logo"
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#80edcb"
+          stroke-width="3.8"
+          stroke-linecap="round"
+        >
+          <path d="M5 19v-5m7 5V5m7 14V9" /></svg
+        ><strong>Codex</strong><span class="muted"> /　用量统计</span>
+      </div>
+      <div class="flex">
+        <small id="stamp"></small><button id="info">统计说明</button
+        ><button id="refresh">↻　刷新</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="load">正在读取本机 Codex 日志…</div>
+    <div id="app" hidden>
+      <div class="row">
+        <h1>Token 用量</h1>
+        <div class="flex" id="filters">
+          <select id="project" aria-label="项目"></select
+          ><select id="model" aria-label="模型"></select
+          ><select id="role" aria-label="来源"></select
+          ><button id="reset">重置</button>
+        </div>
+      </div>
+      <div id="warn"></div>
+      <div class="cards" id="cards"></div>
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2 id="trend"></h2>
+            <nav class="tabs" id="metric"></nav>
+          </div>
+          <div class="row" style="margin-top: 10px">
+            <small id="range"></small><small id="peak"></small>
+          </div>
+          <div id="plot"></div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>用量构成</h2>
+            <small id="hit"></small>
+          </div>
+          <div id="breakdown"></div>
+        </section>
+      </div>
+      <section>
+        <div class="row">
+          <nav class="tabs" id="view"></nav>
+          <div class="flex">
+            <input
+              id="query"
+              placeholder="搜索当前明细"
+              type="search"
+              aria-label="搜索明细"
+            /><button id="csv">导出 CSV ↓</button>
+          </div>
+        </div>
+        <div class="table">
+          <table>
+            <thead id="head"></thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+        <div class="row pager">
+          <small id="count"></small>
+          <div class="flex">
+            <button id="prev">上一页</button><small id="num"></small
+            ><button id="next">下一页</button>
+          </div>
+        </div>
+      </section>
+      <footer class="row">
+        <span id="coverage"></span
+        ><span>北京时间 UTC+8 · 仅本机统计 · API 等效费用不代表实际账单</span>
+      </footer>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+  <dialog id="help">
+    <div class="row">
+      <h2>统计说明</h2>
+      <button onclick="this.closest('dialog').close()">关闭</button>
+    </div>
+    <div id="notes"></div>
+  </dialog>
+  <script>
+    let D = __DATA__;
+    const $ = (id) => document.getElementById(id),
+      live = !D,
+      fmt = (n) => n.toLocaleString("en-US"),
+      money = (n) =>
+        n > 0 && n < 0.01
+          ? "< $0.01"
+          : n.toLocaleString("en-US", { style: "currency", currency: "USD" }),
+      pct = (n, d) => (d ? ((n / d) * 100).toFixed(2) + "%" : "—"),
+      esc = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";");
+    const pad = (n) => String(n).padStart(2, "0"),
+      date = (t) => new Date(t).toISOString().slice(0, 10),
+      day = 86400000,
+      periods = ["今日", "本周", "本月", "全部历史"],
+      views = ["项目", "会话", "模型", "每日"],
+      metrics = ["总量", "未缓存输入", "输出", "费用"];
+    let period = 2,
+      metric = 0,
+      view = 0,
+      pg = 0,
+      sort = 1,
+      dir = -1,
+      rows = [],
+      list = [],
+      labels = [],
+      busy = false;
+    const empty = () => [0, 0, 0, 0, 0, 0, 0, 0],
+      add = (a, r) => a.map((x, i) => x + r[i + 3]),
+      sum = (rs) => rs.reduce(add, empty()),
+      value = (a) => [a[4], a[0] - a[1], a[2], a[5]][metric];
+    const cost = (a) =>
+      a[4] && a[6] === a[4] ? "—" : money(a[5]) + (a[6] ? " *" : "");
+    function tabs(id, names, current, fn) {
+      $(id).innerHTML = names
+        .map(
+          (n, i) =>
+            '<button class="' +
+            (i === current ? "on" : "") +
+            '">' +
+            n +
+            "</button>",
+        )
+        .join("");
+      Array.from($(id).children).forEach((b, i) => (b.onclick = () => fn(i)));
+    }
+    function options(id, label, items) {
+      const el = $(id),
+        old = el.value;
+      el.replaceChildren(new Option(label, ""));
+      for (const [key, name] of [...new Map(items)].sort((a, b) =>
+        a[1].localeCompare(b[1], "zh"),
+      ))
+        el.add(new Option(name, key));
+      el.value = old;
+      if (el.selectedIndex < 0) el.selectedIndex = 0;
+      el.onchange = () => {
+        pg = 0;
+        render();
+      };
+    }
+    function init() {
+      $("load").hidden = true;
+      $("app").hidden = false;
+      $("refresh").hidden = !live;
+      $("stamp").innerHTML =
+        '<i class="dot"></i>' + (live ? "本机更新 " : "离线快照 ") + D.now;
+      const t = D.threads,
+        s = D.stats,
+        ids = [...new Set(D.rows.map((r) => r[1]))];
+      options(
+        "project",
+        "全部项目",
+        ids.map((i) => [t[i][2], t[i][1]]),
+      );
+      for (let o of $("project").options) o.title = o.value;
+      options(
+        "model",
+        "全部模型",
+        D.rows.map((r) => [r[2], r[2]]),
+      );
+      options(
+        "role",
+        "全部来源",
+        ids.map((i) => [t[i][3], t[i][3]]),
+      );
+      $("coverage").textContent =
+        "已扫描 " +
+        (s.files || 0) +
+        " 个日志文件 · " +
+        (s.sessions || 0) +
+        " 个会话 · " +
+        ids.length +
+        " 个有独立用量";
+      $("warn").textContent = [
+        s.failed && s.failed + " 个文件读取失败",
+        s.errors && s.errors + " 条记录无法解析",
+        s.missing && s.missing + " 个索引会话缺少本地日志",
+        s.noindex && "未读取到会话索引，部分名称不可用",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      $("notes").innerHTML =
+        "<p>" +
+        (live
+          ? "页面可见时每分钟读取一次本地日志，也可手动刷新。关闭页面约 150 秒后本机服务退出，休眠断开后可重新运行程序。"
+          : "这是生成时的静态快照。双击 CodexTokens.exe 可查看最新用量。") +
+        " 只读取本机 sessions、archived_sessions 和会话索引。页面包含会话名与目录，请谨慎分享。</p>" +
+        "<p>按北京时间归档，本周从周一开始。项目按工作目录分组。默认包括子代理与自动审核。总量包含输入和输出，缓存命中属于输入，推理属于输出。推理仅按日志披露值统计。未分类仅计总量。</p>" +
+        "<p>按累计计数差值统计，跨日志对比累计输入、缓存、输出、推理和总量，跳过 " +
+        fmt(s.duplicates || 0) +
+        " 条相同记录。计数跳变时优先采用单次值，忽略继承基数。" +
+        (s.partial || 0) +
+        " 条仅有总量。已删除的日志无法恢复，分支回放的归属可能有偏差。</p>" +
+        '<p>按 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API 标准价</a> 估算（2026-12-16，美元 / 百万 Token）。单次输入超过 272,000 时，除 5.4 mini 外，输入及缓存单价乘 2，输出乘 1.5。未计工具、缓存写入溢价、速度档位、折扣和税费。* 表示仅部分计价，— 表示无法估价。此处无法推算订阅剩余额度。</p>' +
+        "<table><tr><th>模型</th><th>普通输入</th><th>缓存</th><th>输出</th></tr>" +
+        Object.entries(D.prices)
+          .map(
+            ([m, a]) =>
+              '<tr><td><a target="_blank" rel="noreferrer" href="https://developers.openai.com/api/docs/models/' +
+              m +
+              '">' +
+              m +
+              "</a></td>" +
+              a.map((x) => "<td>" + x + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</table>";
+      render();
+    }
+    function buckets(rs, start, end, hourly) {
+      let b = new Map();
+      if (hourly)
+        for (let i = 0; i < 24; i++) b.set(start + "T" + pad(i), empty());
+      else
+        for (let t = Date.parse(start); t <= Date.parse(end); t += day)
+          b.set(date(t), empty());
+      for (let r of rs) {
+        let k = r[0].slice(0, hourly ? 13 : 10);
+        if (b.has(k)) b.set(k, add(b.get(k), r));
+      }
+      return [...b];
+    }
+    function render() {
+      const today = D.now.slice(0, 10),
+        t = Date.parse(today),
+        base = D.rows.filter(
+          ([h, i, m]) =>
+            (!$("project").value || D.threads[i][2] === $("project").value) &&
+            (!$("model").value || m === $("model").value) &&
+            (!$("role").value || D.threads[i][3] === $("role").value),
+        );
+      let starts = [
+        today,
+        date(t - ((new Date(t).getUTCDay() + 6) % 7) * day),
+        today.slice(0, 8) + "01",
+        base[0]?.[0].slice(0, 10) || today,
+      ];
+      $("cards").replaceChildren();
+      starts.forEach((start, i) => {
+        let rs = base.filter(
+            (r) => r[0] >= start && r[0].slice(0, 10) <= today,
+          ),
+          a = sum(rs),
+          b = buckets(rs, start, today, i === 0);
+        if (i === period) {
+          rows = rs;
+          plot(b, start, today);
+          parts(a);
+        }
+        let btn = document.createElement("button");
+        btn.className = "card" + (i === period ? " active" : "");
+        let max = Math.max(1, ...b.map((x) => x[1][4])),
+          pts = b
+            .map(
+              (x, j) =>
+                (j * 98) / Math.max(1, b.length - 1) +
+                "," +
+                (24 - (22 * x[1][4]) / max),
+            )
+            .join(" ");
+        btn.innerHTML =
+          periods[i] +
+          '<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="' +
+          pts +
+          '" fill="none" stroke="' +
+          (i === period ? "#74e4ba" : "#37a58e") +
+          '" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><b>' +
+          fmt(a[4]) +
+          "</b><small>" +
+          new Set(rs.map((r) => r[1])).size +
+          " 个会话　" +
+          cost(a) +
+          "</small>";
+        btn.onclick = () => {
+          period = i;
+          pg = 0;
+          render();
+        };
+        $("cards").append(btn);
+      });
+      table();
+    }
+    function parts(a) {
+      let [i, c, o, r, n, f, u] = a;
+      $("hit").textContent = "缓存命中率 " + pct(c, i);
+      let seg = [
+        ["缓存输入", c, "#098773"],
+        ["未缓存输入", i - c, "#68cdb1"],
+        ["普通输出", o - r, "#6084dc"],
+        ["推理输出", r, "#ac86dc"],
+      ];
+      if (n > i + o) seg.push(["未分类", n - i - o, "#a3aaaa"]);
+      $("breakdown").innerHTML =
+        '<div class="track">' +
+        seg
+          .map(
+            ([k, v, color]) =>
+              '<i style="background:' +
+              color +
+              ";width:" +
+              (100 * v) / (n || 1) +
+              '%"></i>',
+          )
+          .join("") +
+        "</div>" +
+        seg
+          .map(
+            ([k, v, color]) =>
+              '<div class="part"><i style="background:' +
+              color +
+              '"></i>' +
+              k +
+              "<b>" +
+              fmt(v) +
+              "</b><small>" +
+              pct(v, n) +
+              "</small></div>",
+          )
+          .join("") +
+        '<div class="row" style="margin-top:10px"><small>输入 ' +
+        fmt(i) +
+        "</small><small>输出 " +
+        fmt(o) +
+        '</small></div><div class="cost"><div class="row"><span>API 等效费用</span><b>' +
+        cost(a) +
+        "</b></div><small>" +
+        (u
+          ? "* 有 " + fmt(u) + " Token 未计价"
+          : "按标准单价估算，非实际扣款") +
+        "</small></div>";
+    }
+    function plot(b, start, end) {
+      $("trend").textContent =
+        periods[period] + (period ? " · 每日趋势" : " · 每小时趋势");
+      tabs("metric", metrics, metric, (i) => {
+        metric = i;
+        render();
+      });
+      let p = $("plot"),
+        vals = b.map((x) => value(x[1])),
+        max = Math.max(...vals),
+        unit = metric === 3 ? "$" : "";
+      let top = max ? Math.pow(10, Math.floor(Math.log10(max))) : 1;
+      top = Math.ceil(max / top || 1) * top;
+      $("range").textContent = start + (start === end ? "" : " 至 " + end);
+      const label = (k) =>
+        period ? k.slice(5).replace("-", "/") : k.slice(11) + ":00";
+      $("peak").textContent = max
+        ? "峰值 " +
+          label(b[vals.indexOf(max)][0]) +
+          " · " +
+          (metric === 3 ? money(max) : fmt(max))
+        : "暂无可用数据";
+      let compact = (n) =>
+        n >= 1e8
+          ? +(n / 1e8).toFixed(2) + "亿"
+          : n >= 1e4
+            ? +(n / 1e4).toFixed(2) + "万"
+            : +n.toPrecision(3);
+      p.innerHTML = [0, 1, 2, 3, 4]
+        .map(
+          (j) =>
+            '<div class="line" style="bottom:' +
+            25 * j +
+            '%"><span>' +
+            unit +
+            compact((top * j) / 4) +
+            "</span></div>",
+        )
+        .join("");
+      let step = Math.ceil(b.length / (p.clientWidth < 400 ? 5 : 9));
+      b.forEach(([k, a], j) => {
+        let bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.cssText =
+          "width:" + 100 / b.length + "%;left:" + (100 * j) / b.length + "%";
+        bar.innerHTML =
+          '<i style="height:' +
+          (vals[j] ? Math.max(0.85, (100 * vals[j]) / top) : 0) +
+          '%"></i>' +
+          (!(j % step) ? "<span>" + label(k) + "</span>" : "");
+        bar.onpointermove = (e) => {
+          let tip = $("tip");
+          tip.hidden = false;
+          tip.innerHTML =
+            k.replace("T", " ") +
+            (period ? "" : ":00") +
+            "<br>总量　" +
+            fmt(a[4]) +
+            "<br>缓存输入　" +
+            fmt(a[1]) +
+            "<br>未缓存输入　" +
+            fmt(a[0] - a[1]) +
+            "<br>输出　" +
+            fmt(a[2]) +
+            "<br>等效费用　" +
+            cost(a);
+          tip.style.left =
+            Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
+          tip.style.top =
+            Math.max(
+              3,
+              Math.min(innerHeight - tip.offsetHeight - 6, e.clientY - 70),
+            ) + "px";
+        };
+        bar.onpointerleave = () => ($("tip").hidden = true);
+        p.append(bar);
+      });
+    }
+    function table() {
+      tabs("view", views, view, (i) => {
+        view = i;
+        pg = 0;
+        sort = view === 3 ? 0 : 1;
+        dir = -1;
+        $("query").value = "";
+        table();
+      });
+      let g = new Map(),
+        q = $("query").value.toLowerCase();
+      for (let r of rows) {
+        let [h, id, m] = r,
+          [name, proj, path, role] = D.threads[id],
+          key = [path, id, m, h.slice(0, 10)][view],
+          title = [proj, name, m, key][view],
+          sub = [path, proj + " · " + role + " · " + id.slice(0, 8), "", ""][
+            view
+          ];
+        if (!g.has(key))
+          g.set(key, { key, title, sub, a: empty(), ids: new Set() });
+        let obj = g.get(key);
+        obj.a = add(obj.a, r);
+        obj.ids.add(id);
+      }
+      labels = [
+        views[view],
+        "总量",
+        "输入",
+        "其中缓存",
+        "输出",
+        "其中推理",
+        "未分类",
+        "命中率",
+        "等效费用 ($)",
+      ];
+      list = [...g.values()]
+        .filter((x) => (x.title + x.sub + x.key).toLowerCase().includes(q))
+        .map((x) => {
+          let [i, c, o, r, n, f, u] = x.a;
+          x.v = [
+            x.title,
+            n,
+            i,
+            c,
+            o,
+            r,
+            n - i - o,
+            i ? c / i : -1,
+            u === n ? -1 : f,
+          ];
+          return x;
+        })
+        .sort(
+          (a, b) =>
+            dir *
+            (sort
+              ? a.v[sort] - b.v[sort]
+              : a.title.localeCompare(b.title, "zh")),
+        );
+      $("head").innerHTML =
+        "<tr>" +
+        labels
+          .map(
+            (l, i) =>
+              "<th>" +
+              l +
+              (i === sort ? (dir > 0 ? " ↑" : " ↓") : "") +
+              "</th>",
+          )
+          .join("") +
+        "</tr>";
+      Array.from($("head").querySelectorAll("th")).forEach(
+        (el, i) =>
+          (el.onclick = () => {
+            dir = sort === i ? -dir : -1;
+            sort = i;
+            pg = 0;
+            table();
+          }),
+      );
+      let pages = Math.max(1, Math.ceil(list.length / 10));
+      pg = Math.min(pg, pages - 1);
+      $("body").innerHTML =
+        list
+          .slice(pg * 10, pg * 10 + 10)
+          .map(
+            (x) =>
+              '<tr><td title="' +
+              esc(x.title + " · " + x.key) +
+              '">' +
+              esc(x.title) +
+              (x.sub ? "<br><small>" + esc(x.sub) + "</small>" : "") +
+              "</td><td><b>" +
+              fmt(x.a[4]) +
+              "</b></td>" +
+              x.v
+                .slice(2, 7)
+                .map((n) => "<td>" + fmt(n) + "</td>")
+                .join("") +
+              "<td>" +
+              pct(x.a[1], x.a[0]) +
+              "</td><td>" +
+              cost(x.a) +
+              "</td></tr>",
+          )
+          .join("") ||
+        '<tr><td colspan="9" style="text-align:center;padding:28px">没有符合条件的记录</td></tr>';
+      $("count").textContent = "共 " + list.length + " 项 · 点击表头排序";
+      $("num").textContent = pg + 1 + " / " + pages;
+      $("prev").disabled = !pg;
+      $("next").disabled = pg + 1 >= pages;
+      $("csv").disabled = !list.length;
+    }
+    $("prev").onclick = () => {
+      pg--;
+      table();
+    };
+    $("next").onclick = () => {
+      pg++;
+      table();
+    };
+    $("query").oninput = () => {
+      pg = 0;
+      table();
+    };
+    $("csv").onclick = () => {
+      let data = [
+        [...labels, "未计价 Token", "标识", "备注"],
+        ...list.map((x) => [
+          ...x.v.slice(0, 7),
+          pct(x.a[1], x.a[0]),
+          x.v[8] < 0 ? "" : x.v[8].toFixed(6),
+          x.a[6],
+          x.key,
+          x.sub,
+        ]),
+      ];
+      let csv = data
+        .map((r) =>
+          r
+            .map(
+              (v) =>
+                '"' +
+                String(v)
+                  .replace(/^([\s]*[=+@-])/, "'$1")
+                  .replace(/"/g, '""') +
+                '"',
+            )
+            .join(","),
+        )
+        .join("\r\n");
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+      );
+      a.download =
+        "Codex-" +
+        periods[period] +
+        "-" +
+        views[view] +
+        "-" +
+        D.now.slice(0, 10) +
+        ".csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    $("info").onclick = () => $("help").showModal();
+    $("reset").onclick = () => {
+      for (const id of ["model", "project", "role", "query"]) $(id).value = "";
+      pg = metric = view = 0;
+      period = 2;
+      sort = 1;
+      dir = -1;
+      render();
+    };
+    async function refresh() {
+      if (busy) return;
+      busy = true;
+      $("refresh").disabled = true;
+      $("refresh").textContent = "读取中…";
+      try {
+        let res = await fetch("data", { cache: "no-store" });
+        if (!res.ok) throw Error();
+        D = await res.json();
+        init();
+      } catch (e) {
+        $("stamp").textContent = "未能更新，请重新运行 CodexTokens.exe";
+        $("load").textContent = "本机服务未连接，请重新运行 CodexTokens.exe";
+        console.error(e);
+      } finally {
+        busy = false;
+        $("refresh").disabled = false;
+        $("refresh").textContent = "↻　刷新";
+      }
+    }
+    if (live) {
+      $("refresh").onclick = refresh;
+      refresh();
+      setInterval(() => {
+        if (!document.hidden) refresh();
+        else fetch("ping").catch(() => {});
+      }, 60000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refresh();
+      });
+    } else init();
+    let resize;
+    window.onresize = () => {
+      clearTimeout(resize);
+      resize = setTimeout(() => {
+        if (D) render();
+      }, 160);
+    };
+  </script>
+</html>
