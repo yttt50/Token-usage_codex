@@ -7,8 +7,9 @@
 *.log
 .env*
 *.html
-!panel.html
+!/docs/index.html
 *.png
+!/assets/preview-*.png
 *.jpg
 *.exe
 *.zip
@@ -20,3 +21,7 @@ env/
 build/
 dist/
 .ruff_cache/
+*.pfx
+*.p12
+*.key
+*.pem

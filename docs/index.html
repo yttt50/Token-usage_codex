@@ -4,7 +4,13 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   />
-  <title>Token usage_codex · 用量统计</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSIwIiB5MT0iMCIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMTc2NDYwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MmUzMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibWludCIgeDE9IjAiIHgyPSIuOCIgeTE9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2I3ZmZlMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzN2QzYWQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzIiIGZpbGw9InVybCgjdGlsZSkiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0ibTI2IDQzIDIxIDIxLTIxIDIxIiBzdHJva2U9IiNlM2ZmZjYiIHN0cm9rZS13aWR0aD0iMTMiLz4KICAgIDxwYXRoIGQ9Ik02NyA4OFY2MW0yOCAyN1YzNCIgc3Ryb2tlPSJ1cmwoI21pbnQpIiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPC9nPgo8L3N2Zz4K"
+  />
+  <title data-en="Token usage_codex · Usage dashboard">
+    Token usage_codex · 用量统计
+  </title>
   <style>
     * {
       box-sizing: border-box;
@@ -91,12 +97,6 @@
     }
     h2 {
       font-size: 16px;
-    }
-    .logo {
-      background: #113e3b;
-      border-radius: 10px;
-      padding: 7px;
-      height: 36px;
     }
     .dot {
       display: inline-block;
@@ -460,8 +460,59 @@
     main {
       padding-top: 20px;
     }
-    .logo {
-      border-radius: 11px;
+    #language {
+      font-weight: 600;
+      color: var(--green);
+    }
+    #demo {
+      background: var(--tint);
+      border-bottom: 1px solid var(--edge);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    #demo > div {
+      margin: auto;
+      width: min(1310px, 94%);
+      padding: 9px 0;
+    }
+    #demo a {
+      text-decoration: none;
+      font-weight: 600;
+    }
+    #demo a:hover {
+      text-decoration: underline;
+    }
+    #demo b {
+      color: var(--green);
+    }
+    #demo .download {
+      color: white;
+      background: #067562;
+      padding: 5px 12px;
+      border-radius: 7px;
+    }
+    #demo .download:hover {
+      background: #0a6556;
+    }
+    #demo .flex {
+      gap: 16px;
+    }
+    #demo .notice {
+      gap: 8px;
+    }
+    #language:focus-visible {
+      outline-offset: 2px;
+    }
+    @media (max-width: 640px) {
+      #demo > div {
+        gap: 8px;
+      }
+      #demo .notice {
+        gap: 4px;
+      }
+      #demo .flex {
+        font-size: 12px;
+      }
     }
     .version {
       color: var(--muted);
@@ -530,7 +581,8 @@
       font-size: 13px;
       padding: 5px 10px;
     }
-    #dates {
+    #dates,
+    #quick {
       gap: 6px;
     }
     #dates input {
@@ -864,15 +916,31 @@
       #dates #forward {
         padding: 0 8px;
       }
-      #week {
-        grid-column: 1/3;
+      #quick {
+        grid-column: 1/-1;
+        gap: 4px;
       }
-      #month {
-        grid-column: 3/5;
+      #quick button {
+        flex: 1;
+        padding: 0 3px;
       }
-      #lastmonth {
-        padding: 0 5px !important;
-        white-space: nowrap;
+      #metric {
+        flex-wrap: wrap;
+      }
+      .part {
+        gap: 5px;
+        font-size: 12px;
+      }
+      .part small {
+        min-width: 44px;
+      }
+      .part i {
+        flex-shrink: 0;
+      }
+      #language,
+      #info,
+      #refresh {
+        padding-inline: 8px;
       }
       #calendar {
         width: 100%;
@@ -969,94 +1037,170 @@
   <header>
     <div>
       <div class="flex">
-        <svg
-          class="logo"
-          width="36"
-          height="36"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#80edcb"
-          stroke-width="3.8"
-          stroke-linecap="round"
-        >
-          <path d="M5 19v-5m7 5V5m7 14V9" />
-        </svg>
-        <strong>Token usage_codex</strong><span class="version">1.1.0</span>
+        <img class="logo" alt="" width="36" height="36" />
+        <strong>Token usage_codex</strong><span class="version">1.2.0</span>
       </div>
       <div class="flex">
         <small id="stamp" aria-live="polite"></small>
-        <button id="info">统计说明</button
-        ><button id="theme" aria-label="切换深色与浅色外观" title="切换外观">
+        <button id="language" lang="en">English</button>
+        <button id="info" data-en="How it works">统计说明</button
+        ><button
+          id="theme"
+          aria-label="切换深色与浅色外观"
+          data-en-aria-label="Toggle dark mode"
+          title="切换外观"
+          data-en-title="Change theme"
+        >
           ◐
         </button>
-        <button id="refresh">↻　刷新</button>
+        <button id="refresh" data-en="↻ Refresh">↻　刷新</button>
       </div>
     </div>
   </header>
+  <aside id="demo" hidden>
+    <div class="row">
+      <div class="flex notice">
+        <b data-en="Interactive demo">互动演示</b>
+        <span data-en="Sample data only. This page cannot read your local logs."
+          >全部为模拟数据。此页面不会读取你的本机日志。</span
+        >
+      </div>
+      <div class="flex">
+        <a href="https://github.com/yttt50/Token-usage_codex" rel="noreferrer"
+          >GitHub ↗</a
+        >
+        <a
+          class="download"
+          href="https://github.com/yttt50/Token-usage_codex/releases/latest"
+          rel="noreferrer"
+          data-en="Download for Windows ↓"
+          >下载 Windows 版 ↓</a
+        >
+      </div>
+    </div>
+  </aside>
   <main>
     <div id="load">
-      <b>正在核对本机日志</b>
-      <p>首次打开需要读取历史记录与压缩归档，请稍候…</p>
+      <b data-en="Preparing the dashboard">正在准备统计面板</b>
+      <p data-en="Please wait. The first load can take a moment.">
+        请稍候，首次加载可能需要一点时间…
+      </p>
     </div>
     <div id="app" hidden>
       <div class="row">
         <div class="flex">
-          <h1>Token 用量</h1>
+          <h1 data-en="Token usage">Token 用量</h1>
           <button id="audit" class="badge"></button>
         </div>
         <div class="flex" id="filters">
-          <select id="project" aria-label="项目"></select
-          ><select id="model" aria-label="模型"></select
-          ><select id="role" aria-label="来源"></select>
-          <select id="method" aria-label="统计依据">
-            <option value="">全部记录</option>
-            <option value="direct">仅逐响应记录</option>
-            <option value="record">普通响应</option>
-            <option value="compact">压缩响应</option>
-            <option value="counter">旧版计数</option>
-            <option value="gap">累计补差</option>
+          <select
+            id="project"
+            aria-label="项目"
+            data-en-aria-label="Project"
+          ></select
+          ><select
+            id="model"
+            aria-label="模型"
+            data-en-aria-label="Model"
+          ></select
+          ><select
+            id="role"
+            aria-label="来源"
+            data-en-aria-label="Source"
+          ></select>
+          <select
+            id="method"
+            aria-label="统计依据"
+            data-en-aria-label="Accounting method"
+          >
+            <option value="" data-en="All records">全部记录</option>
+            <option value="direct" data-en="Responses only">
+              仅逐响应记录
+            </option>
+            <option value="record" data-en="Standard responses">
+              普通响应
+            </option>
+            <option value="compact" data-en="Compactions">压缩响应</option>
+            <option value="counter" data-en="Legacy counts">旧版计数</option>
+            <option value="gap" data-en="Counter gaps">累计补差</option>
           </select>
-          <button id="reset">重置</button>
+          <button id="reset" data-en="Reset">重置</button>
         </div>
       </div>
       <div id="focusline" class="row" hidden>
         <span id="focused"></span
-        ><button id="clearfocus">返回会话列表 ×</button>
+        ><button id="clearfocus" data-en="Back to sessions ×">
+          返回会话列表 ×
+        </button>
       </div>
       <div id="warn" role="status" hidden></div>
       <div class="cards" id="cards"></div>
       <div class="row sectiontools">
         <div class="flex" id="dates">
-          <button id="back" aria-label="上一时段">‹</button>
+          <button
+            id="back"
+            aria-label="上一时段"
+            data-en-aria-label="Previous period"
+          >
+            ‹
+          </button>
           <input
             type="date"
             id="start"
             min="1970-01-01"
             aria-label="开始日期"
-          /><span class="muted">至</span>
-          <input type="date" id="end" min="1970-01-01" aria-label="结束日期" />
-          <button id="forward" aria-label="下一时段">›</button>
-          <button id="week">近 7 天</button><button id="month">近 30 天</button
-          ><button id="lastmonth">上月</button>
+            data-en-aria-label="Start date"
+          /><span class="muted" data-en="to">至</span>
+          <input
+            type="date"
+            id="end"
+            min="1970-01-01"
+            aria-label="结束日期"
+            data-en-aria-label="End date"
+          />
+          <button
+            id="forward"
+            aria-label="下一时段"
+            data-en-aria-label="Next period"
+          >
+            ›
+          </button>
+          <div class="flex" id="quick">
+            <button id="week" data-en="Last 7 days">近 7 天</button
+            ><button id="month" data-en="Last 30 days">近 30 天</button
+            ><button id="lastmonth" data-en="Last month">上月</button>
+          </div>
         </div>
         <div class="flex">
           <small id="scope"></small
-          ><button id="calendar" aria-expanded="false">活动热力图 ⌄</button>
+          ><button
+            id="calendar"
+            aria-expanded="false"
+            data-en="Activity heatmap ⌄"
+          >
+            活动热力图 ⌄
+          </button>
         </div>
       </div>
       <section id="heat" hidden>
         <div class="row">
-          <h2>每日活动</h2>
+          <h2 data-en="Daily activity">每日活动</h2>
           <div class="flex">
-            <small>点选日期查看小时分布</small
-            ><select id="year" aria-label="热力图年份"></select>
+            <small data-en="Select a day to see hourly usage"
+              >点选日期查看小时分布</small
+            ><select
+              id="year"
+              aria-label="热力图年份"
+              data-en-aria-label="Heatmap year"
+            ></select>
           </div>
         </div>
         <div id="heat-scroll"><div id="matrix"></div></div>
         <div class="row">
           <small id="heatstats"></small>
           <div class="flex">
-            <small>少</small><span id="legend"></span><small>多</small>
+            <small data-en="Less">少</small><span id="legend"></span
+            ><small data-en="More">多</small>
           </div>
         </div>
       </section>
@@ -1073,7 +1217,7 @@
         </section>
         <section>
           <div class="row">
-            <h2>用量构成</h2>
+            <h2 data-en="Breakdown">用量构成</h2>
             <small id="hit"></small>
           </div>
           <div id="breakdown"></div>
@@ -1086,9 +1230,11 @@
             <input
               id="query"
               placeholder="搜索当前明细"
+              data-en-placeholder="Search these rows"
               type="search"
               aria-label="搜索明细"
-            /><button id="csv">导出 CSV ↓</button>
+              data-en-aria-label="Search rows"
+            /><button id="csv" data-en="Export CSV ↓">导出 CSV ↓</button>
           </div>
         </div>
         <div class="table">
@@ -1100,37 +1246,47 @@
         <div class="row pager">
           <small id="count"></small>
           <div class="flex">
-            <button id="prev">上一页</button><small id="num"></small
-            ><button id="next">下一页</button>
+            <button id="prev" data-en="Prev">上一页</button
+            ><small id="num"></small
+            ><button id="next" data-en="Next">下一页</button>
           </div>
         </div>
       </section>
       <footer class="row">
         <span id="coverage"></span
-        ><span>北京时间 UTC+8 · 仅本机统计 · API 等效费用不代表实际账单</span>
+        ><span
+          data-en="UTC+8 · Local processing · API cost estimates are for reference only"
+          >北京时间 UTC+8 · 仅本机统计 · API 等效费用不代表实际账单</span
+        >
       </footer>
     </div>
   </main>
   <div id="tip" hidden></div>
   <dialog id="help">
     <div class="row">
-      <h2>统计说明</h2>
-      <button onclick="this.closest('dialog').close()">关闭</button>
+      <h2 data-en="How it works">统计说明</h2>
+      <button onclick="this.closest('dialog').close()" data-en="Close">
+        关闭
+      </button>
     </div>
     <div id="notes"></div>
   </dialog>
   <dialog id="review">
     <div class="row">
-      <h2>用量核对</h2>
-      <button onclick="this.closest('dialog').close()">关闭</button>
+      <h2 data-en="Usage audit">用量核对</h2>
+      <button onclick="this.closest('dialog').close()" data-en="Close">
+        关闭
+      </button>
     </div>
     <div id="reviewbody"></div>
   </dialog>
 
+  <script src="./demo.js"></script>
   <script>
-    let D = __DATA__;
+    let D = initialReport;
     const $ = (id) => document.getElementById(id),
-      live = !D,
+      live = initialReport === null,
+      demo = D?.demo === true,
       fmt = (n) => n.toLocaleString("en-US"),
       money = (n) =>
         n > 0 && n < 0.01
@@ -1139,12 +1295,145 @@
       pct = (n, d) => (d ? ((n / d) * 100).toFixed(2) + "%" : "—"),
       esc = (s) =>
         String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";");
+
+    // Only bind static labels. Session titles, paths and user input stay untouched.
+    document.querySelector(".logo").src =
+      document.querySelector('link[rel="icon"]').href;
+    const languageKey = "token-usage-codex.language";
+    let language;
+    const english = () => language === "en";
+    const tr = (zh, en) => (english() ? en : zh);
+    const bindings = [];
+    for (const attr of ["", "aria-label", "title", "placeholder"]) {
+      const key = attr ? "data-en-" + attr : "data-en";
+      for (const element of document.querySelectorAll("[" + key + "]")) {
+        const original = attr
+          ? element.getAttribute(attr)
+          : element.textContent.trim();
+        bindings.push(() => {
+          const text = tr(original, element.getAttribute(key));
+          if (attr) element.setAttribute(attr, text);
+          else element.textContent = text;
+        });
+      }
+    }
+    function setLanguage() {
+      const preferred = location.hash.slice(1);
+      let saved;
+      try {
+        saved = localStorage.getItem(languageKey);
+      } catch {}
+      language =
+        [preferred, saved].find((k) => k === "en" || k === "zh") ||
+        (/^zh/i.test(navigator.language) ? "zh" : "en");
+      document.documentElement.lang = tr("zh-CN", "en");
+      bindings.forEach((update) => update());
+      $("language").textContent = tr("English", "中文");
+      $("language").lang = tr("en", "zh-CN");
+      labelsForLanguage();
+      applyTheme(document.documentElement.classList.contains("dark"));
+      $("calendar").textContent =
+        tr("活动热力图 ", "Activity heatmap ") + ($("heat").hidden ? "⌄" : "⌃");
+      if (busy) $("refresh").textContent = tr("读取中…", "Scanning…");
+    }
+    window.addEventListener("hashchange", () => {
+      setLanguage();
+      if (D) init();
+    });
+    $("language").onclick = () => {
+      const next = english() ? "zh" : "en";
+      try {
+        localStorage.setItem(languageKey, next);
+      } catch {}
+      location.hash = next;
+    };
+    function roleName(role) {
+      switch (role) {
+        case "subagent":
+          return tr("子代理", "Subagent");
+        case "guardian_review":
+          return tr("自动审核", "Auto review");
+        case "agent_created_thread":
+          return tr("代理创建", "Agent-created");
+        case "agent_forked_thread":
+          return tr("代理分支", "Agent fork");
+        default:
+          return tr("对话", "Chat");
+      }
+    }
+    function sessionName(id) {
+      const thread = D.threads[id];
+      return thread[0] || roleName(thread[3]) + " · " + id.slice(0, 8);
+    }
+    function projectName(value) {
+      return value === "未知目录" ? tr(value, "Unknown folder") : value;
+    }
+    function modelName(value) {
+      if (value === "未知模型") return tr(value, "Unknown model");
+      if (value === "未分配模型") return tr(value, "Unassigned model");
+      return value;
+    }
+    function alertText([type, a, b]) {
+      switch (type) {
+        case "parent":
+          return tr("父会话缺失", "Missing parent session");
+        case "gap":
+          return tr("累计补差 ", "Counter gap ") + fmt(a);
+        case "base":
+          return (
+            tr("起始基数 ", "Excluded starting balance ") +
+            fmt(a) +
+            tr(" 未计", "")
+          );
+        case "turn":
+          return (
+            tr("轮次不一致，逐条 ", "Turn mismatch, responses ") +
+            fmt(a) +
+            tr("，轮末 ", ", turn total ") +
+            fmt(b)
+          );
+        case "index":
+          return (
+            tr("索引减基数 ", "Adjusted index ") +
+            fmt(a) +
+            tr("，日志 ", ", logs ") +
+            fmt(b)
+          );
+      }
+    }
+
     const pad = (n) => String(n).padStart(2, "0"),
       date = (t) => new Date(t).toISOString().slice(0, 10),
-      day = 86400000,
-      periods = ["今日", "本周", "本月", "全部历史", "自定义"],
-      views = ["项目", "会话", "模型", "每日", "轮次"],
-      metrics = ["总量", "未缓存输入", "输出", "费用"];
+      day = 86400000;
+    let periods, views, metrics, methods;
+    function labelsForLanguage() {
+      periods = [
+        tr("今日", "Today"),
+        tr("本周", "This week"),
+        tr("本月", "This month"),
+        tr("全部历史", "All time"),
+        tr("自定义", "Custom"),
+      ];
+      views = [
+        tr("项目", "Projects"),
+        tr("会话", "Sessions"),
+        tr("模型", "Models"),
+        tr("每日", "Days"),
+        tr("轮次", "Turns"),
+      ];
+      metrics = [
+        tr("总量", "Total"),
+        tr("未缓存输入", "Uncached input"),
+        tr("输出", "Output"),
+        tr("费用", "Cost"),
+      ];
+      methods = {
+        record: tr("普通响应", "Standard responses"),
+        compact: tr("上下文压缩响应", "Compaction responses"),
+        counter: tr("旧版计数", "Legacy counts"),
+        gap: tr("累计补差", "Counter gaps"),
+      };
+    }
     let period = 2,
       metric = 0,
       view = 0,
@@ -1179,7 +1468,7 @@
         old = el.value;
       el.replaceChildren(new Option(label, ""));
       for (const [key, name] of [...new Map(items)].sort((a, b) =>
-        a[1].localeCompare(b[1], "zh"),
+        a[1].localeCompare(b[1], language),
       ))
         el.add(new Option(name, key));
       el.value = old;
@@ -1193,12 +1482,6 @@
         render();
       };
     }
-    const methods = {
-      record: "普通响应",
-      compact: "上下文压缩响应",
-      counter: "旧版计数",
-      gap: "累计补差",
-    };
     let custom = null,
       selected = "",
       base = [],
@@ -1212,24 +1495,36 @@
     function applyTheme(dark) {
       document.documentElement.classList.toggle("dark", dark);
       $("theme").textContent = dark ? "☀" : "◐";
-      $("theme").title = dark ? "切换浅色" : "切换深色";
+      $("theme").title = dark
+        ? tr("切换浅色", "Switch to light mode")
+        : tr("切换深色", "Switch to dark mode");
     }
     try {
-      applyTheme(localStorage.getItem("usage-theme") === "dark");
+      applyTheme(localStorage.getItem("token-usage-codex.theme") === "dark");
     } catch {}
     $("theme").onclick = () => {
       const dark = !document.documentElement.classList.contains("dark");
       applyTheme(dark);
       try {
-        localStorage.setItem("usage-theme", dark ? "dark" : "light");
+        localStorage.setItem(
+          "token-usage-codex.theme",
+          dark ? "dark" : "light",
+        );
       } catch {}
     };
     function init() {
+      $("demo").hidden = !demo;
       $("load").hidden = true;
       $("app").hidden = false;
       $("refresh").hidden = !live;
       $("stamp").innerHTML =
-        '<i class="dot"></i>' + (live ? "本机更新 " : "离线快照 ") + D.now;
+        '<i class="dot"></i>' +
+        (demo
+          ? tr("示例时间 ", "Sample time ")
+          : live
+            ? tr("本机更新 ", "Updated ")
+            : tr("离线快照 ", "Snapshot ")) +
+        esc(D.now);
       const s = D.stats,
         t = D.threads,
         ids = [...new Set(D.rows.map((r) => r[1]))];
@@ -1238,33 +1533,33 @@
       for (let [_, n] of paths) names.set(n, (names.get(n) || 0) + 1);
       options(
         "project",
-        "全部项目",
+        tr("全部项目", "All projects"),
         paths.map(([p, n]) => [
           p,
           names.get(n) > 1
             ? n + " · " + p.split(/[\\/]/).slice(-3, -1).join("/")
-            : n,
+            : projectName(n),
         ]),
       );
-      for (let o of $("project").options) o.title = o.value;
+      for (let o of $("project").options) o.title = projectName(o.value);
       options(
         "model",
-        "全部模型",
-        D.rows.map((r) => [r[2], r[2]]),
+        tr("全部模型", "All models"),
+        D.rows.map((r) => [r[2], modelName(r[2])]),
       );
       options(
         "role",
-        "全部来源",
-        ids.map((i) => [t[i][3], t[i][3]]),
+        tr("全部来源", "All sources"),
+        ids.map((i) => [t[i][3], roleName(t[i][3])]),
       );
       $("coverage").textContent =
-        "已扫描 " +
+        (demo ? tr("样例 ", "Sample · ") : tr("已扫描 ", "Scanned ")) +
         fmt(s.files || 0) +
-        " 个日志文件 · " +
+        tr(" 个日志文件 · ", " log files · ") +
         (s.sessions || 0) +
-        " 个会话 · " +
+        tr(" 个会话 · ", " sessions · ") +
         ids.length +
-        " 个有独立用量";
+        tr(" 个有独立用量", " with usage");
       lastDay = D.now.slice(0, 10);
       $("start").max = $("end").max = lastDay;
       let years = [
@@ -1277,46 +1572,94 @@
         .reverse();
       let saved = val("year");
       $("year").replaceChildren(
-        new Option("过去 52 周", ""),
-        ...years.map((y) => new Option(y + " 年", y)),
+        new Option(tr("过去 52 周", "Last 52 weeks"), ""),
+        ...years.map((y) => new Option(y + tr(" 年", ""), y)),
       );
       if (years.includes(saved)) $("year").value = saved;
       const issues = [
-        ["failed", " 个文件读取失败"],
-        ["errors", " 条无法解析"],
-        ["missing", " 个会话缺少日志"],
-        ["mismatch_turns", " 个轮次与末值不符"],
-        ["legacy_mismatch", " 个旧会话与索引不符"],
-        ["conflicts", " 条计数冲突"],
-        ["invalid_parts", " 条响应明细不完整"],
-        ["missing_parent", " 个分支缺少父会话"],
-        ["resets", " 次计数回退"],
-        ["last_only", " 条只有单次通知"],
-        ["no_id", " 条缺少响应标识"],
-        ["gap_dates", " 处补差跨日"],
-        ["partial", " 条仅有总量"],
+        ["failed", tr(" 个文件读取失败", " unreadable files")],
+        ["errors", tr(" 条无法解析", " unreadable records")],
+        ["missing", tr(" 个会话缺少日志", " sessions without logs")],
+        ["mismatch_turns", tr(" 个轮次与末值不符", " turn mismatches")],
+        [
+          "legacy_mismatch",
+          tr(" 个旧会话与索引不符", " legacy index mismatches"),
+        ],
+        ["conflicts", tr(" 条计数冲突", " conflicting counts")],
+        ["invalid_parts", tr(" 条响应明细不完整", " incomplete responses")],
+        ["missing_parent", tr(" 个分支缺少父会话", " forks without parents")],
+        ["resets", tr(" 次计数回退", " counter resets")],
+        ["last_only", tr(" 条只有单次通知", " standalone notifications")],
+        ["no_id", tr(" 条缺少响应标识", " records without response IDs")],
+        ["gap_dates", tr(" 处补差跨日", " gaps spanning days")],
+        ["partial", tr(" 条仅有总量", " totals without details")],
       ];
       let msgs = issues.filter(([k]) => s[k]).map(([k, l]) => fmt(s[k]) + l);
       weak = msgs.length;
-      if (s.noindex) msgs.push("未读取到会话索引，旧日志无法与索引核对");
+      if (s.noindex)
+        msgs.push(
+          tr(
+            "未读取到会话索引，旧日志无法与索引核对",
+            "Session index unavailable. Legacy logs could not be cross-checked.",
+          ),
+        );
       if (s.seeds || s.unknown_base)
-        msgs.push((s.seeds || 0) + (s.unknown_base || 0) + " 个起始基数未计");
-      if (s.gaps) msgs.push(s.gaps + " 处累计补差");
-      $("audit").textContent = (weak ? "! 需复核" : "用量核对") + "  ›";
+        msgs.push(
+          (s.seeds || 0) +
+            (s.unknown_base || 0) +
+            tr(" 个起始基数未计", " starting balances excluded"),
+        );
+      if (s.gaps) msgs.push(s.gaps + tr(" 处累计补差", " counter gaps"));
+      $("audit").textContent =
+        (weak
+          ? tr("! 需复核", "! Review usage")
+          : tr("用量核对", "Usage audit")) + "  ›";
       $("audit").classList.toggle("attn", !!weak);
       $("warn").hidden = !msgs.length;
-      $("warn").textContent = msgs.length ? "全库 · " + msgs.join("　/　") : "";
+      $("warn").textContent = msgs.length
+        ? tr("全库 · ", "All logs · ") + msgs.join("　/　")
+        : "";
       $("notes").innerHTML =
         "<p>" +
-        (live
-          ? "页面可见时每分钟刷新。关闭后约 150 秒无请求，服务自动退出。"
-          : "这是离线快照。双击 Token usage_codex.exe 可查看最新统计。") +
-        " 本机读取 sessions、archived_sessions 和只读索引。快照和导出文件可能包含会话名称和工作路径，请谨慎分享。</p>" +
-        "<p>时间按北京时间 UTC+8 归档，周一为每周起点。项目按工作目录分组。点击统计卡片切换范围，点击柱形图查看指定日期，点击明细名称进入下一级。搜索只影响明细和 CSV，导出包含所有匹配行。</p>" +
-        "<p>优先按响应 ID 统计，包含有独立用量记录的上下文压缩。旧版日志按会话计算增量，跳过重复通知和已识别的父会话前缀。仅凭上下文长度无法推断费用。缓存已含在输入中，推理已含在输出中；未分类只计总量。</p>" +
-        "<p>缺失、截断或迁移过的日志可能无法还原。累计补差放在下一次有记录的时段，不推断模型、轮次或价格。轮次取自日志的 turn_id，并非单次 API 调用。计数核对只能验证现有本地数据的一致性。</p>" +
-        '<p>费用参考 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API 标准价</a> 的内置快照（2026-12-16，美元 / 百万 Token）。单次输入超过 272,000 时，除 5.4 mini 外，输入及缓存单价乘 2，输出乘 1.5。未计工具、缓存写入溢价、速度档位、折扣和税费。* 表示仅部分计价，— 表示无法估价。这里无法推算订阅剩余额度。</p>' +
-        '<div style="overflow:auto"><table><tr><th>模型</th><th>普通输入</th><th>缓存</th><th>输出</th></tr>' +
+        (demo
+          ? tr(
+              "这是用虚构记录生成的互动演示。下载 Windows 版或运行源码可查看本机用量。",
+              "This interactive demo uses fictional logs. Download the Windows app or run the source to view your own usage.",
+            )
+          : (live
+              ? tr(
+                  "页面可见时每分钟刷新。关闭后约 150 秒无请求，服务自动退出。",
+                  "This dashboard refreshes every minute while visible. The local server exits after about 150 seconds without any requests.",
+                )
+              : tr(
+                  "这是离线快照。双击 Token usage_codex.exe 可查看最新统计。",
+                  "This is an offline snapshot. Run Token usage_codex.exe to see current usage.",
+                )) +
+            tr(
+              " 本机读取 sessions、archived_sessions 和只读索引。快照和导出文件可能包含会话名称和工作路径，请谨慎分享。",
+              " The app reads sessions, archived_sessions and a read-only local index. Snapshots and exports can include titles and paths. Share with care.",
+            )) +
+        "</p>" +
+        tr(
+          "<p>时间按北京时间 UTC+8 归档，周一为每周起点。项目按工作目录分组。点击统计卡片切换范围，点击柱形图查看指定日期，点击明细名称进入下一级。搜索只影响明细和 CSV，导出包含所有匹配行。</p>",
+          "<p>Dates use UTC+8. Weeks start on Monday. Projects are grouped by working directory. Select a card, bar or name to explore a period, project or session. Search filters only the details and CSV. Export includes every matching row.</p>",
+        ) +
+        tr(
+          "<p>优先按响应 ID 统计，包含有独立用量记录的上下文压缩。旧版日志按会话计算增量，跳过重复通知和已识别的父会话前缀。仅凭上下文长度无法推断费用。缓存已含在输入中，推理已含在输出中；未分类只计总量。</p>",
+          "<p>Response IDs take priority, including compactions with recorded usage. Legacy deltas are calculated per session, excluding repeated notifications and identified parent history. Context size alone cannot establish cost. Input includes cached tokens and output includes reasoning. Unclassified tokens only count toward the total.</p>",
+        ) +
+        tr(
+          "<p>缺失、截断或迁移过的日志可能无法还原。累计补差放在下一次有记录的时段，不推断模型、轮次或价格。轮次取自日志的 turn_id，并非单次 API 调用。计数核对只能验证现有本地数据的一致性。</p>",
+          "<p>Missing, truncated or migrated logs can leave gaps. Recovered differences use the later timestamp, with no assumed model, turn or price. A turn groups records by turn_id and can span multiple calls. Audits only check consistency across available local data.</p>",
+        ) +
+        tr(
+          '<p>费用参考 <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API 标准价</a> 的内置快照（2026-12-16，美元 / 百万 Token）。单次输入超过 272,000 时，除 5.4 mini 外，输入及缓存单价乘 2，输出乘 1.5。未计工具、缓存写入溢价、速度档位、折扣和税费。* 表示仅部分计价，— 表示无法估价。这里无法推算订阅剩余额度。</p>',
+          '<p>Estimated costs use a snapshot of <a href="https://developers.openai.com/api/docs/pricing/" rel="noreferrer" target="_blank">OpenAI API standard rates</a> from 2026-12-16, in USD per million tokens. Above 272,000 input tokens per response, input and cache rates double and output costs 1.5 times as much, except for 5.4 mini. Tools, cache write premiums, service tiers, discounts and taxes are excluded. * means partial pricing. A dash means no estimate is available. This tool cannot determine remaining subscription quota.</p>',
+        ) +
+        tr(
+          '<div style="overflow:auto"><table><tr><th>模型</th><th>普通输入</th><th>缓存</th><th>输出</th></tr>',
+          '<div style="overflow:auto"><table><tr><th>Model</th><th>Uncached input</th><th>Cached</th><th>Output</th></tr>',
+        ) +
         Object.entries(D.prices)
           .map(
             ([m, a]) =>
@@ -1340,95 +1683,144 @@
       let total = sum(rows)[4],
         all = sum(D.rows)[4],
         amt = 0;
-      let report = "<h3>当前筛选 · " + current.join(" 至 ") + "</h3>";
+      let report =
+        tr("<h3>当前筛选 · ", "<h3>Selection · ") +
+        current.join(tr(" 至 ", " to ")) +
+        "</h3>";
       for (const [m, n] of Object.entries(methods)) {
         const v = sum(rows.filter((r) => r[11] === m))[4];
         amt += v;
         report += line(n, fmt(v));
       }
       report +=
-        '<div class="row sumrow"><b>合计 ' +
+        tr(
+          '<div class="row sumrow"><b>合计 ',
+          '<div class="row sumrow"><b>Total ',
+        ) +
         fmt(total) +
         "</b><span>" +
         (total === amt && s.total === all
-          ? "分项与总量一致"
-          : "分项与总量不符，请检查") +
+          ? tr("分项与总量一致", "Subtotals match")
+          : tr("分项与总量不符，请检查", "Review the subtotal mismatch")) +
         "</span></div>";
-      report +=
-        "<small>缓存和推理均已包含在总量内。只想看带逐次用量的响应时，可在「全部记录」中选择「仅逐响应记录」。</small>";
-      report += "<h3>全库核对 · 不随筛选变化</h3>";
-      report += line(
-        "逐响应合计 / 轮次末值",
-        k("verified_turns") + " 轮一致 · " + k("mismatch_turns") + " 轮不符",
+      report += tr(
+        "<small>缓存和推理均已包含在总量内。只想看带逐次用量的响应时，可在「全部记录」中选择「仅逐响应记录」。</small>",
+        "<small>Cached and reasoning tokens are included. Choose “Responses only” in the records menu to exclude legacy counts and gaps.</small>",
+      );
+      report += tr(
+        "<h3>全库核对 · 不随筛选变化</h3>",
+        "<h3>All logs · independent of filters</h3>",
       );
       report += line(
-        "旧会话增量 / 索引扣除基数",
-        k("legacy_ok") + " 个一致 · " + k("legacy_mismatch") + " 个不符",
+        tr("逐响应合计 / 轮次末值", "Response sums vs. turn totals"),
+        k("verified_turns") +
+          tr(" 轮一致 · ", " matched · ") +
+          k("mismatch_turns") +
+          tr(" 轮不符", " mismatched"),
       );
       report += line(
-        "缺少轮末值或轮次标识",
-        k("unchecked_turns") + " 轮 · " + k("no_turn") + " 条无轮次",
+        tr("旧会话增量 / 索引扣除基数", "Legacy deltas vs. adjusted index"),
+        k("legacy_ok") +
+          tr(" 个一致 · ", " matched · ") +
+          k("legacy_mismatch") +
+          tr(" 个不符", " mismatched"),
       );
-      report += line("旧日志缺少索引末值", k("legacy_unchecked") + " 个会话");
       report += line(
-        "普通响应与压缩响应",
+        tr("缺少轮末值或轮次标识", "Missing turn totals or IDs"),
+        k("unchecked_turns") +
+          tr(" 轮 · ", " turns · ") +
+          k("no_turn") +
+          tr(" 条无轮次", " records without a turn"),
+      );
+      report += line(
+        tr("旧日志缺少索引末值", "Missing legacy index totals"),
+        k("legacy_unchecked") + tr(" 个会话", " sessions"),
+      );
+      report += line(
+        tr("普通响应与压缩响应", "Standard and compaction responses"),
         fmt((s.record_count || 0) + (s.compact_count || 0)) +
-          " 条 · " +
+          tr(" 条 · ", " records · ") +
           fmt((s.record_sum || 0) + (s.compact_sum || 0)) +
-          " Token",
+          tr(" Token", " tokens"),
       );
       report += line(
-        "旧版计数与累计补差",
-        fmt((s.counter_sum || 0) + (s.gap_sum || 0)) + " Token",
-      );
-      report += line("本地合计", fmt(all) + " Token");
-      report += "<h3>处理记录</h3>";
-      report += line(
-        "已读文件",
-        k("files") + " 个，含 " + k("compressed") + " 个压缩文件",
-      );
-      report += line("已配对的重复累计通知", k("mirrors") + " 条");
-      report += line(
-        "重复记录与分支回放",
-        k("duplicates") + " 条，含 " + k("replay") + " 条父会话记录",
+        tr("旧版计数与累计补差", "Legacy counts and gaps"),
+        fmt((s.counter_sum || 0) + (s.gap_sum || 0)) + tr(" Token", " tokens"),
       );
       report += line(
-        "累计补差（已计入）",
-        k("gaps") + " 处 · " + k("gap_sum") + " Token",
+        tr("本地合计", "All tokens"),
+        fmt(all) + tr(" Token", " tokens"),
+      );
+      report += tr("<h3>处理记录</h3>", "<h3>Processing details</h3>");
+      report += line(
+        tr("已读文件", "Files read"),
+        k("files") +
+          tr(" 个，含 ", " total · ") +
+          k("compressed") +
+          tr(" 个压缩文件", " compressed"),
       );
       report += line(
-        "无法归属的起始基数（未计入）",
-        k("base_tokens") + " Token",
-      );
-      report += line("读取期间仍有写入", k("changing") + " 个文件");
-      report += line("按上下文或索引补充模型", k("fallback") + " 条");
-      report += line(
-        "无响应 ID / 仅有单次通知",
-        k("no_id") + " 条 / " + k("last_only") + " 条",
+        tr("已配对的重复累计通知", "Matched counter notifications"),
+        k("mirrors") + tr(" 条", ""),
       );
       report += line(
-        "仅有累计值 / 缺失计数明细",
-        k("delta_only") + " 条 / " + k("partial") + " 条",
+        tr("重复记录与分支回放", "Duplicates and fork replays"),
+        k("duplicates") +
+          tr(" 条，含 ", " total · ") +
+          k("replay") +
+          tr(" 条父会话记录", " inherited"),
+      );
+      report += line(
+        tr("累计补差（已计入）", "Counter gaps included"),
+        k("gaps") +
+          tr(" 处 · ", " gaps · ") +
+          k("gap_sum") +
+          tr(" Token", " tokens"),
+      );
+      report += line(
+        tr(
+          "无法归属的起始基数（未计入）",
+          "Unknown starting balances excluded",
+        ),
+        k("base_tokens") + tr(" Token", " tokens"),
+      );
+      report += line(
+        tr("读取期间仍有写入", "Modified during scan"),
+        k("changing") + tr(" 个文件", " files"),
+      );
+      report += line(
+        tr("按上下文或索引补充模型", "Model from context or index"),
+        k("fallback") + tr(" 条", ""),
+      );
+      report += line(
+        tr("无响应 ID / 仅有单次通知", "No response ID / last usage only"),
+        k("no_id") + tr(" 条 / ", " / ") + k("last_only") + tr(" 条", ""),
+      );
+      report += line(
+        tr("仅有累计值 / 缺失计数明细", "Cumulative only / total only"),
+        k("delta_only") + tr(" 条 / ", " / ") + k("partial") + tr(" 条", ""),
       );
 
-      report +=
-        '<p class="notes">起始基数可能含继承的历史或上下文快照，不能直接加进总量。累计补差只取两个可比较的累计值之间尚未计入的部分，按后一条时间归档。缺失日志、跨日补差、旧版分支与生成中的会话可能造成偏差。核对结果不代表平台账单。</p>';
+      report += tr(
+        '<p class="notes">起始基数可能含继承的历史或上下文快照，不能直接加进总量。累计补差只取两个可比较的累计值之间尚未计入的部分，按后一条时间归档。缺失日志、跨日补差、旧版分支与生成中的会话可能造成偏差。核对结果不代表平台账单。</p>',
+        '<p class="notes">Starting balances can include inherited history or a context snapshot. They are excluded. Only uncovered differences between comparable readings are counted, at the later time. Missing logs, gaps spanning days, older forks and in-progress sessions can affect accuracy. Checks only apply to recorded usage.</p>',
+      );
       let entries = Object.entries(D.alerts || {});
       const expanded = $("reviewbody").querySelector("details")?.open;
       if (entries.length)
         report +=
-          "<details><summary>查看 " +
+          tr("<details><summary>查看 ", "<details><summary>Review notes for ") +
           entries.length +
-          " 个会话的核对说明</summary>" +
+          tr(" 个会话的核对说明</summary>", " sessions</summary>") +
           entries
             .map(
               ([sid, items]) =>
                 '<div class="issue">' +
-                esc(D.threads[sid][0]) +
+                esc(sessionName(sid)) +
                 " · " +
                 esc(sid.slice(0, 12)) +
                 "<small>" +
-                esc(items.join(" · ")) +
+                esc(items.map(alertText).join(" · ")) +
                 "</small></div>",
             )
             .join("") +
@@ -1515,7 +1907,9 @@
       let grid = $("matrix");
       grid.style.gridTemplateColumns =
         "23px repeat(" + Math.max(52, columns) + ",1fr)";
-      grid.innerHTML = ["一", "三", "五", "日"]
+      grid.innerHTML = (
+        english() ? ["M", "W", "F", "S"] : ["一", "三", "五", "日"]
+      )
         .map(
           (n, i) =>
             '<small style="grid-row:' +
@@ -1531,7 +1925,12 @@
           r = weekday(d) + 2;
         if ((d.endsWith("-01") || j === 0) && c - lab >= 3 && c <= 52) {
           const m = document.createElement("small");
-          m.textContent = +d.slice(5, 7) + "月";
+          m.textContent = english()
+            ? new Date(d).toLocaleString("en-US", {
+                month: "short",
+                timeZone: "UTC",
+              })
+            : +d.slice(5, 7) + "月";
           m.style.cssText = "grid-row:1;grid-column:" + c;
           grid.append(m);
           lab = c;
@@ -1543,20 +1942,20 @@
           : 0;
         if (current[0] === current[1] && d === current[0])
           el.className = "chosen";
-        el.title = d + " · " + fmt(a[4]) + " Token";
+        el.title = d + " · " + fmt(a[4]) + tr(" Token", " tokens");
         el.setAttribute("aria-label", el.title);
         el.onclick = () => setRange(d, d);
         grid.append(el);
       });
       $("heatstats").textContent =
         start +
-        " 至 " +
+        tr(" 至 ", " to ") +
         end +
-        " · 活跃 " +
+        tr(" · 活跃 ", " · ") +
         active.length +
-        " 天 · " +
+        tr(" 天 · ", " active days · ") +
         fmt(pairs.reduce((s, x) => s + x[1][4], 0)) +
-        " Token";
+        tr(" Token", " tokens");
       $("legend").innerHTML = [0, 1, 2, 3, 4, 5]
         .map((n) => '<i data-l="' + n + '"></i>')
         .join("");
@@ -1566,7 +1965,8 @@
       let h = $("heat");
       h.hidden = !h.hidden;
       $("calendar").setAttribute("aria-expanded", !h.hidden);
-      $("calendar").textContent = "活动热力图 " + (h.hidden ? "⌄" : "⌃");
+      $("calendar").textContent =
+        tr("活动热力图 ", "Activity heatmap ") + (h.hidden ? "⌄" : "⌃");
       heatmap();
       if (!h.hidden) $("heat-scroll").scrollLeft = $("heat-scroll").scrollWidth;
     };
@@ -1635,7 +2035,7 @@
           fmt(a[4]) +
           "</b><small>" +
           new Set(rs.map((r) => r[1])).size +
-          " 个会话　" +
+          tr(" 个会话　", " sessions · ") +
           cost(a) +
           "</small>";
         btn.onclick = () => {
@@ -1669,10 +2069,11 @@
         b = [...grouped];
       }
       const a = sum(rows);
-      $("scope").textContent = "选中 " + fmt(a[4]) + " Token";
+      $("scope").textContent =
+        tr("选中 ", "Selected · ") + fmt(a[4]) + tr(" Token", " tokens");
       $("focusline").hidden = !selected;
       $("focused").textContent = selected
-        ? "当前会话 · " + D.threads[selected][0]
+        ? tr("当前会话 · ", "Session · ") + sessionName(selected)
         : "";
       plot(b, start, end);
       parts(a);
@@ -1683,14 +2084,15 @@
 
     function parts(a) {
       let [i, c, o, r, n, f, u] = a;
-      $("hit").textContent = "缓存命中率 " + pct(c, i);
+      $("hit").textContent = tr("缓存命中率 ", "Cache hit rate ") + pct(c, i);
       let seg = [
-        ["缓存输入", c, "#098773"],
-        ["未缓存输入", i - c, "#68cdb1"],
-        ["普通输出", o - r, "#6084dc"],
-        ["推理输出", r, "#ac86dc"],
+        [tr("缓存输入", "Cached input"), c, "#098773"],
+        [tr("未缓存输入", "Uncached input"), i - c, "#68cdb1"],
+        [tr("普通输出", "Non-reasoning output"), o - r, "#6084dc"],
+        [tr("推理输出", "Reasoning"), r, "#ac86dc"],
       ];
-      if (n > i + o) seg.push(["未分类", n - i - o, "#a3aaaa"]);
+      if (n > i + o)
+        seg.push([tr("未分类", "Unclassified"), n - i - o, "#a3aaaa"]);
       $("breakdown").innerHTML =
         '<div class="track">' +
         seg
@@ -1718,22 +2120,35 @@
               "</small></div>",
           )
           .join("") +
-        '<div class="row" style="margin-top:10px"><small>输入 ' +
+        tr(
+          '<div class="row" style="margin-top:10px"><small>输入 ',
+          '<div class="row" style="margin-top:10px"><small>Input ',
+        ) +
         fmt(i) +
-        "</small><small>输出 " +
+        tr("</small><small>输出 ", "</small><small>Output ") +
         fmt(o) +
-        '</small></div><div class="cost"><div class="row"><span>API 等效费用</span><b>' +
+        tr(
+          '</small></div><div class="cost"><div class="row"><span>API 等效费用</span><b>',
+          '</small></div><div class="cost"><div class="row"><span>Estimated API cost</span><b>',
+        ) +
         cost(a) +
         "</b></div><small>" +
         (u
-          ? "* 有 " + fmt(u) + " Token 未计价"
-          : "按标准单价估算，非实际扣款") +
+          ? tr("* 有 ", "* ") + fmt(u) + tr(" Token 未计价", " tokens unpriced")
+          : tr(
+              "按标准单价估算，非实际扣款",
+              "Standard rates · estimate only",
+            )) +
         "</small></div>";
     }
     function plot(b, start, end) {
       $("trend").textContent =
         periods[period] +
-        (hourly ? " · 每小时趋势" : monthly ? " · 每月趋势" : " · 每日趋势");
+        (hourly
+          ? tr(" · 每小时趋势", " · Hourly")
+          : monthly
+            ? tr(" · 每月趋势", " · Monthly")
+            : tr(" · 每日趋势", " · Daily"));
       tabs("metric", metrics, metric, (i) => {
         metric = i;
         render();
@@ -1746,10 +2161,10 @@
       top = Math.ceil(max / top || 1) * top;
       $("range").textContent =
         start +
-        (start === end ? "" : " 至 " + end) +
+        (start === end ? "" : tr(" 至 ", " to ") + end) +
         "　·　" +
         fmt(sum(rows)[4]) +
-        " Token";
+        tr(" Token", " tokens");
       const label = (k) =>
         hourly
           ? k.slice(11) + ":00"
@@ -1757,17 +2172,22 @@
             ? k.slice(2).replace("-", "/")
             : k.slice(5).replace("-", "/");
       $("peak").textContent = max
-        ? "峰值 " +
+        ? tr("峰值 ", "Peak ") +
           label(b[vals.indexOf(max)][0]) +
           " · " +
           (metric === 3 ? money(max) : fmt(max))
-        : "暂无可用数据";
-      let compact = (n) =>
-        n >= 1e8
-          ? +(n / 1e8).toFixed(2) + "亿"
-          : n >= 1e4
-            ? +(n / 1e4).toFixed(2) + "万"
-            : +n.toPrecision(3);
+        : tr("暂无可用数据", "No data available");
+      const compact = (n) =>
+        english()
+          ? n.toLocaleString("en-US", {
+              notation: "compact",
+              maximumFractionDigits: 1,
+            })
+          : n >= 1e8
+            ? +(n / 1e8).toFixed(2) + "亿"
+            : n >= 1e4
+              ? +(n / 1e4).toFixed(2) + "万"
+              : +n.toPrecision(3);
       p.innerHTML = [0, 1, 2, 3, 4]
         .map(
           (j) =>
@@ -1794,7 +2214,10 @@
           bar.dataset.zoom = k;
           bar.tabIndex = 0;
           bar.setAttribute("role", "button");
-          bar.setAttribute("aria-label", k + " · " + fmt(a[4]) + " Token");
+          bar.setAttribute(
+            "aria-label",
+            k + " · " + fmt(a[4]) + tr(" Token", " tokens"),
+          );
           bar.onclick = () => {
             if (!monthly) {
               setRange(k, k);
@@ -1819,15 +2242,15 @@
           tip.innerHTML =
             k.replace("T", " ") +
             (hourly ? ":00" : "") +
-            "<br>总量　" +
+            tr("<br>总量　", "<br>Total · ") +
             fmt(a[4]) +
-            "<br>缓存输入　" +
+            tr("<br>缓存输入　", "<br>Cached input · ") +
             fmt(a[1]) +
-            "<br>未缓存输入　" +
+            tr("<br>未缓存输入　", "<br>Uncached input · ") +
             fmt(a[0] - a[1]) +
-            "<br>输出　" +
+            tr("<br>输出　", "<br>Output · ") +
             fmt(a[2]) +
-            "<br>等效费用　" +
+            tr("<br>等效费用　", "<br>API cost · ") +
             cost(a);
           tip.style.left =
             Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
@@ -1854,13 +2277,16 @@
         q = $("query").value.toLowerCase();
       for (let r of rows) {
         let [h, id, m] = r,
-          [name, proj, path, role] = D.threads[id],
+          [, rawProject, path, source] = D.threads[id],
+          role = roleName(source),
+          name = sessionName(id),
+          proj = projectName(rawProject),
           turn = r[12],
           key = [path, id, m, h.slice(0, 10), JSON.stringify([id, turn])][view],
           title = [
             proj,
             name,
-            m,
+            modelName(m),
             key,
             turn
               ? h.slice(0, 10) +
@@ -1868,10 +2294,10 @@
                 h.slice(11) +
                 ":00 · " +
                 turn.slice(0, 13)
-              : "无轮次标识",
+              : tr("无轮次标识", "No turn ID"),
           ][view],
           sub = [
-            path,
+            projectName(path),
             proj + " · " + role + " · " + id.slice(0, 12),
             "",
             "",
@@ -1894,14 +2320,14 @@
       }
       labels = [
         views[view],
-        "总量",
-        "输入",
-        "其中缓存",
-        "输出",
-        "其中推理",
-        "未分类",
-        "命中率",
-        "等效费用 ($)",
+        tr("总量", "Total"),
+        tr("输入", "Input"),
+        tr("其中缓存", "Cached"),
+        tr("输出", "Output"),
+        tr("其中推理", "Reasoning"),
+        tr("未分类", "Unclassified"),
+        tr("命中率", "Hit rate"),
+        tr("等效费用 ($)", "Est. cost ($)"),
       ];
       list = [...g.values()]
         .filter((x) => (x.title + x.sub + x.key).toLowerCase().includes(q))
@@ -1925,7 +2351,7 @@
             dir *
             (sort
               ? a.v[sort] - b.v[sort]
-              : a.title.localeCompare(b.title, "zh")),
+              : a.title.localeCompare(b.title, language)),
         );
       $("head").innerHTML =
         "<tr>" +
@@ -1980,7 +2406,10 @@
               "</td></tr>",
           )
           .join("") ||
-        '<tr><td colspan="9" style="text-align:center;padding:28px">没有符合条件的记录</td></tr>';
+        tr(
+          '<tr><td colspan="9" style="text-align:center;padding:28px">没有符合条件的记录</td></tr>',
+          '<tr><td colspan="9" style="text-align:center;padding:28px">No matching records</td></tr>',
+        );
       $("body")
         .querySelectorAll("button[data-row]")
         .forEach(
@@ -2003,16 +2432,19 @@
             }),
         );
       $("count").textContent =
-        "共 " +
+        tr("共 ", "") +
         list.length +
-        " 项 · " +
+        tr(" 项 · ", " rows · ") +
         fmt(list.reduce((a, x) => a + x.a[4], 0)) +
-        " Token" +
+        tr(" Token", " tokens") +
         (q
-          ? "（搜索结果）"
+          ? tr("（搜索结果）", " (filtered)")
           : view === 4
-            ? " · 时间为范围内首次记录所在小时"
-            : " · 点名称展开");
+            ? tr(
+                " · 时间为范围内首次记录所在小时",
+                " · First recorded hour in range",
+              )
+            : tr(" · 点名称展开", " · Select a name for details"));
       $("num").textContent = pg + 1 + " / " + pages;
       $("prev").disabled = !pg;
       $("next").disabled = pg + 1 >= pages;
@@ -2034,12 +2466,12 @@
       let data = [
         [
           ...labels,
-          "未计价 Token",
-          "标识",
-          "备注",
-          "统计依据",
-          "开始日期",
-          "结束日期",
+          tr("未计价 Token", "Unpriced tokens"),
+          tr("标识", "ID"),
+          tr("备注", "Notes"),
+          tr("统计依据", "Accounting method"),
+          tr("开始日期", "Start date"),
+          tr("结束日期", "End date"),
         ],
         ...list.map((x) => [
           ...x.v.slice(0, 7),
@@ -2110,7 +2542,7 @@
       if (busy) return;
       busy = true;
       $("refresh").disabled = true;
-      $("refresh").textContent = "读取中…";
+      $("refresh").textContent = tr("读取中…", "Scanning…");
       try {
         let res = await fetch("data", { cache: "no-store" });
         if (!res.ok) throw Error();
@@ -2119,16 +2551,22 @@
         init();
       } catch (e) {
         $("load").classList.add("error");
-        $("stamp").textContent = "未能更新，请重新运行 Token usage_codex.exe";
-        $("load").textContent =
-          "本机服务未连接，请重新运行 Token usage_codex.exe";
+        $("stamp").textContent = tr(
+          "未能更新，请重新运行 Token usage_codex.exe",
+          "Refresh failed. Restart Token usage_codex.exe.",
+        );
+        $("load").textContent = tr(
+          "本机服务未连接，请重新运行 Token usage_codex.exe",
+          "Cannot reach the local server. Restart Token usage_codex.exe.",
+        );
         console.error(e);
       } finally {
         busy = false;
         $("refresh").disabled = false;
-        $("refresh").textContent = "↻　刷新";
+        $("refresh").textContent = tr("↻　刷新", "↻ Refresh");
       }
     }
+    setLanguage();
     if (live) {
       $("refresh").onclick = refresh;
       refresh();

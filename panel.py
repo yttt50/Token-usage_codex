@@ -13,7 +13,8 @@ from pathlib import Path
 from usage import TZ, reconcile, scan
 
 HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-TEMPLATE = Path(__file__).with_name("panel.html")
+TEMPLATE = Path(__file__).with_name("docs") / "index.html"
+DEMO_SCRIPT = '<script src="./demo.js"></script>'
 
 prices = {
     "gpt-" + k: v
@@ -35,8 +36,8 @@ prices = {
 cache = {}
 
 
-def index():
-    paths = sorted(HOME.glob("state_*.sqlite"), key=lambda p: p.name, reverse=True)
+def index(home):
+    paths = sorted(home.glob("state_*.sqlite"), key=lambda p: p.name, reverse=True)
     for path in paths:
         try:
             db = sqlite3.connect(
@@ -95,31 +96,31 @@ def check_legacy(logs, info, by_session, alerts, stats):
             stats["legacy_verified_tokens"] += by_session[sid]
         else:
             stats["legacy_mismatch"] += 1
-            alerts[sid].append(
-                f"索引减基数 {stored - base:,}，日志 {by_session[sid]:,}"
-            )
+            alerts[sid].append(["index", stored - base, by_session[sid]])
 
 
-def report():
-    info = index()
+def report(*, home=None):
+    """Use a separate cache for a caller-supplied log directory."""
+    root = HOME if home is None else home
+    info = index(root)
     stats = Counter()
-    logs = scan(HOME, cache, stats)
+    logs = scan(root, cache if home is None else {}, stats)
     threads = {}
     alerts = defaultdict(list)
     by_session = Counter()
     groups = defaultdict(lambda: [0] * 8)
     roles = {
-        "subagent": "子代理",
-        "guardian_review": "自动审核",
-        "agent_created_thread": "代理创建",
-        "agent_forked_thread": "代理分支",
+        "subagent",
+        "guardian_review",
+        "agent_created_thread",
+        "agent_forked_thread",
     }
     for sid, log in logs.items():
         name, _, source, _ = info.get(sid, ("", "", "", None))
-        role = roles.get(source or log.source, "对话")
+        role = source or log.source
         path = log.cwd.removeprefix(chr(92) * 2 + "?" + chr(92)) or "未知目录"
         project = Path(path).name or path
-        threads[sid] = [name[:90] or role + " · " + sid[:8], project, path, role]
+        threads[sid] = [name[:90], project, path, role if role in roles else "chat"]
 
     for row in reconcile(logs, stats, alerts):
         e, sid, method = row.event, row.sid, row.method
@@ -174,16 +175,16 @@ def report():
 
 
 def page(data):
-    return (
-        TEMPLATE.read_text(encoding="utf-8-sig")
-        .replace(
-            "__DATA__",
-            json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
-                "<", r"\u003c"
-            ),
-        )
-        .encode()
+    """Desktop and snapshot pages are self-contained and never load demo.js."""
+    html = TEMPLATE.read_text(encoding="utf-8-sig")
+    if html.count(DEMO_SCRIPT) != 1:
+        raise ValueError("Missing or duplicate dashboard data source")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", r"\u003c"
     )
+    return html.replace(
+        DEMO_SCRIPT, f"<script>const initialReport = {payload};</script>"
+    ).encode()
 
 
 def serve():
@@ -204,7 +205,7 @@ def serve():
             server.last = time.monotonic()
             try:
                 if self.path == prefix:
-                    body = TEMPLATE.read_bytes().replace(b"__DATA__", b"null")
+                    body = page(None)
                     mime = "text/html"
                 elif self.path.endswith("ping"):
                     body = b"{}"

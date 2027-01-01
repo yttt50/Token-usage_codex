@@ -293,7 +293,7 @@ def reconcile(logs, stats, alerts):
     for sid, log in logs.items():
         inherited = totals.get(log.parent, set()) if log.parent != sid else set()
         if log.parent and log.parent not in logs:
-            alerts[sid].append("父会话缺失")
+            alerts[sid].append(["parent"])
             stats["missing_parent"] += 1
         prefix = bool(log.parent)
         previous = None
@@ -394,7 +394,7 @@ def reconcile(logs, stats, alerts):
                 and not a.output
                 and (not old or not diff or diff.total <= 0)
             ):
-                alerts[sid].append(f"起始基数 {(t.total if t else 0):,} 未计")
+                alerts[sid].append(["base", t.total if t else 0])
                 stats["seeds"] += 1
                 stats["base_tokens"] += t.total if t else 0
                 continue
@@ -428,14 +428,14 @@ def reconcile(logs, stats, alerts):
                         # Two observed endpoints. The intervening amount is
                         # known but not its request count or exact event time.
                         extra = diff.minus(a)
-                        alerts[sid].append(f"累计补差 {extra.total:,}")
+                        alerts[sid].append(["gap", extra.total])
                         stats["gaps"] += 1
                         stats["gap_tokens"] += extra.total
                         if old_stamp[:10] != e.stamp[:10]:
                             stats["gap_dates"] += 1
                         yield Entry(sid, e, extra, "gap")
                     elif not old:
-                        alerts[sid].append(f"起始基数 {diff.total - a.total:,} 未计")
+                        alerts[sid].append(["base", diff.total - a.total])
                         stats["unknown_base"] += 1
                         stats["base_tokens"] += diff.total - a.total
                     else:
@@ -446,7 +446,7 @@ def reconcile(logs, stats, alerts):
                 u = diff
                 stats["delta_only"] += 1
             elif diff and diff.total > 0 and log.parent:
-                alerts[sid].append(f"起始基数 {diff.total:,} 未计")
+                alerts[sid].append(["base", diff.total])
                 stats["unknown_base"] += 1
                 stats["base_tokens"] += diff.total
                 continue
@@ -471,9 +471,7 @@ def reconcile(logs, stats, alerts):
                 stats["verified_turns"] += 1
                 stats["verified_tokens"] += end.total
             else:
-                alerts[sid].append(
-                    f"轮次不一致（逐条 {observed.total:,}，轮末 {end.total:,}）"
-                )
+                alerts[sid].append(["turn", observed.total, end.total])
                 stats["mismatch_turns"] += 1
                 stats["mismatch_abs"] += abs(end.total - observed.total)
     stats["duplicates"] = sum(

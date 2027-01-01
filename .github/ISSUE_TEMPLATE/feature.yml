@@ -1,0 +1,20 @@
+name: 功能建议 / Feature request
+description: 建议新的查看、导出或核对方式 / Suggest a dashboard, export or audit improvement
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        公开讨论请使用虚构案例，避免上传私人记录。Use fictional examples and keep private data out of public discussions.
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题？ / What would you like to do?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望的操作和结果 / Desired behavior and outcome
+    validations:
+      required: true

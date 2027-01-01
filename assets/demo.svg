@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="38" viewBox="0 0 144 38">
+  <rect width="144" height="38" rx="8" fill="#123f3d"/>
+  <path d="M17 12v14l12-7z" fill="#8df5ce"/>
+  <text x="41" y="24" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="white">Live demo</text>
+</svg>
